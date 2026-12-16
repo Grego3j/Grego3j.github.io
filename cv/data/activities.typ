@@ -1,5 +1,6 @@
 // Affiliations, leadership, and volunteer work. `kind` picks the CV section.
-// These appear only in the full CV.
+// These appear only in the full CV. Items with `cv: false` are kept for the
+// record but not shown.
 
 #let activities = (
   // ---- Academic and professional affiliations ----
@@ -19,6 +20,7 @@
   (
     kind: "affiliation",
     title: "Association for Computing Machinery Registered Student Organization",
+    cv: false,
     role: "Member of the Executive Board, Student Government Association Representative",
     start: "2023-08",
     end: "2025-05",
@@ -31,6 +33,7 @@
   (
     kind: "affiliation",
     title: "Institute of Electrical and Electronics Engineers Registered Student Organization",
+    cv: false,
     role: "Student Member",
     start: "2023-08",
     end: "2025-05",
@@ -68,6 +71,7 @@
   (
     kind: "volunteer",
     title: "PoWeR! Book Bags",
+    cv: false,
     role: "Inventory and Transportation Volunteer",
     start: "2016-03",
     end: "2025-08",

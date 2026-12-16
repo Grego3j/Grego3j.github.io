@@ -120,6 +120,30 @@
     .paper-tag.workshop {
         color: var(--tag-workshop);
     }
+    .pub-group {
+        font-size: 1.05rem;
+        font-style: italic;
+        margin: 18px 0 10px;
+    }
+    .pub-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    .pub-list li {
+        margin-bottom: 16px;
+        padding-left: 12px;
+        border-left: 3px solid transparent;
+    }
+    .pub-list li.featured {
+        border-left-color: var(--accent);
+    }
+    .pub-note {
+        font-size: 0.85rem;
+        opacity: 0.75;
+    }
+    .talk-detail {
+        opacity: 0.8;
+    }
     .theme-toggle {
         background: transparent;
         border: 1px solid rgba(255, 255, 255, 0.6);
@@ -168,13 +192,16 @@
                         <a class="nav-link" href="#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#selected-papers">Selected Papers</a>
+                        <a class="nav-link" href="#publications">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#selected-awards">Selected Awards</a>
+                        <a class="nav-link" href="#talks">Talks</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#professional-activities">Professional Activities</a>
+                        <a class="nav-link" href="#selected-awards">Awards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#service">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -204,11 +231,18 @@
 <!--@UPDATES@-->
                 </div>
 
-                <!-- Selected Papers -->
+                <!-- Publications -->
                 <hr>
-                <div id="selected-papers">
-                    <h3 class="subtitle">Selected Papers</h3>
+                <div id="publications">
+                    <h3 class="subtitle">Publications</h3>
 <!--@PAPERS@-->
+                </div>
+
+                <!-- Talks -->
+                <hr>
+                <div id="talks">
+                    <h3 class="subtitle">Talks</h3>
+<!--@TALKS@-->
                 </div>
 
                 <!-- Selected Awards -->
@@ -218,10 +252,10 @@
 <!--@AWARDS@-->
                 </div>
 
-                <!-- Professional Activities -->
+                <!-- Service -->
                 <hr>
-                <div id="professional-activities">
-                    <h3 class="subtitle">Professional Activities</h3>
+                <div id="service">
+                    <h3 class="subtitle">Service</h3>
 <!--@ACTIVITIES@-->
                 </div>
             </div>

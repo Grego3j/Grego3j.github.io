@@ -12,6 +12,11 @@
 
 #let _link(url, body) = link(url, text(fill: accent, body))
 
+// Small accent-coloured "Slides · Poster" links for an item's `links`.
+#let extra-links(links) = if links.len() > 0 {
+  text(8.5pt, links.map(l => _link(l.abs-url, l.label)).join(text(fill: muted, " · ")))
+}
+
 // ------------------------------------------------------------- document ----
 
 #let cv-doc(profile, body) = {
@@ -147,6 +152,10 @@
     h(0.4em)
     _link(p.link, text(8.5pt, if "doi" in p [DOI] else [Link]))
   }
+  if p.links.len() > 0 and not compact {
+    text(fill: muted, 8.5pt, " · ")
+    extra-links(p.links)
+  }
 }
 
 #let section-publications(items, variant: "full", compact: false) = {
@@ -197,7 +206,8 @@
   "Conference Presentations",
   if compact { list(rich(summary)) } else {
     for t in pick(items, variant) {
-      entry(strong(t.title), date: t.dates, sub: t.location, bullets: t.bullets)
+      entry(strong(t.title), date: t.dates, sub: t.location, sub-right: extra-links(t.links),
+            bullets: t.bullets)
     }
   },
 )

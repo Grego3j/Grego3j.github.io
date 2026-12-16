@@ -33,9 +33,26 @@ Every item takes the same three optional flags:
 | `short` | short CV (`cv-short.pdf`)     | same as `cv`  |
 | `web`   | website                       | `false`       |
 
-Website sections: About Me (`profile.typ`), Updates (`news.typ`), Selected
-Papers (`publications.typ`, `web: true`), Selected Awards (`awards.typ`,
-`web: true`), Professional Activities (`service.typ`, `web: true`).
+Website sections: About Me (`profile.typ`), Updates (`news.typ`),
+Publications (all of `publications.typ`; `featured: true` adds a red bar),
+Talks (all of `talks.typ`), Selected Awards (`awards.typ`, `web: true`), and
+Service (`service.typ`, `web: true`). Publications and talks are on the site
+unless they say `web: false`; everything else only with `web: true`.
+
+## Slides, posters, and other files
+
+Put the file in `talks/` (e.g. `talks/2026-prism-poster.pdf`) and add it to
+the item's `links` in `cv/data/talks.typ` or `cv/data/publications.typ`:
+
+```typst
+links: (
+  (label: "Slides", url: "talks/2026-prism-lightning-talk.pdf"),
+  (label: "Poster", url: "talks/2026-prism-poster.pdf"),
+),
+```
+
+It appears as a button on the website and as a small link in the full CV
+(which uses the full https:// address, so the PDF's links work anywhere).
 
 ## Text formatting
 

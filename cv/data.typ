@@ -53,7 +53,15 @@
   (cv: cv, short: it.at("short", default: cv), web: it.at("web", default: false))
 }
 
-#let _norm(it) = it + _flags(it) + (dates: fmt-dates(it), year: _year(it))
+// Extra links (slides, posters, code, ...). A relative url such as
+// "talks/poster.pdf" is a file in this repo: the website links it as is, and
+// the PDF CVs get the full address on your website (`abs-url`).
+#let _abs(url) = if url.starts-with("http") or url.starts-with("mailto:") { url } else {
+  profile.website.trim("/", at: end) + "/" + url.trim("/", at: start)
+}
+#let _links(it) = it.at("links", default: ()).map(l => l + (abs-url: _abs(l.url)))
+
+#let _norm(it) = it + _flags(it) + (dates: fmt-dates(it), year: _year(it), links: _links(it))
 
 // --------------------------------------------------------------- authors ----
 
@@ -78,7 +86,8 @@
 #let _pub(p) = {
   let link = if "doi" in p { "https://doi.org/" + p.doi } else { p.at("url", default: none) }
   let web-link = p.at("url", default: link)
-  _norm(p) + (
+  // Publications and talks are on the website unless they say `web: false`.
+  _norm((web: true, featured: false) + p) + (
     authors: p.authors.map(_author),
     link: link,
     web-link: web-link,
@@ -89,14 +98,26 @@
 
 // ---------------------------------------------------------------- export ----
 
+// "a, b, and c"
+#let _sentence(items) = if items.len() <= 2 { items.join(" and ") } else {
+  items.slice(0, -1).join(", ") + ", and " + items.last()
+}
+
 #let data = (
-  profile: profile,
+  profile: profile + (
+    interests-sentence: _sentence(
+      // Lowercase "Computer vision" -> "computer vision", but keep "AI security".
+      profile.interests.enumerate().map(((i, s)) => {
+        if i > 0 and s.match(regex("^[A-Z][a-z]")) != none { lower(s.first()) + s.slice(1) } else { s }
+      })
+    ) + ".",
+  ),
   news: news.map(n => _norm(n) + (date-long: fmt-date(n.date, long: true))),
   education: education.map(_norm),
   experience: experience.map(_norm),
   publications: publications.map(_pub),
   awards: awards.map(_norm),
-  talks: talks.map(_norm),
+  talks: talks.map(t => _norm((web: true) + t)),
   talks-summary: talks-summary,
   service: service.map(_norm),
   activities: activities.map(_norm),

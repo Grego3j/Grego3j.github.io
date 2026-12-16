@@ -101,7 +101,7 @@ def header(p: dict) -> str:
 
 def about(p: dict) -> str:
     paras = "\n".join(f"{INDENT}<p class=\"lead\">{rich(b)}</p>" for b in p["bio"])
-    interests = "\n".join(f"{INDENT}    <li>{rich(i)}</li>" for i in p["web-interests"])
+    interests = "\n".join(f"{INDENT}    <li>{rich(i)}</li>" for i in p["interests"])
     return f"""{INDENT}<h3 class="subtitle">About Me</h3>
 {paras}
 {INDENT}<ul class="lead">
@@ -120,24 +120,72 @@ TAGS = {"conference": "Conference", "workshop": "Workshop",
         "journal": "Journal", "preprint": "Preprint"}
 
 
-def papers(pubs: list) -> str:
-    out = []
-    for p in (p for p in pubs if p["web"]):
-        authors = ", ".join(f"<b>{esc(a['full'])}</b>" if a["me"] else esc(a["full"])
-                            for a in p["authors"])
-        venue = p.get("venue") or p.get("status") or ""
-        link = p.get("web-link")
-        link_html = f'\n{INDENT}            <a href="{attr(link)}">Paper</a>' if link else ""
-        out.append(f"""{INDENT}    <li style="margin-bottom: 16px;">
+# Same grouping and order as the CV.
+PUB_GROUPS = [
+    ("Conference and Workshop Papers", ("conference", "workshop")),
+    ("Journal Articles", ("journal",)),
+    ("Preprints and Papers Under Review", ("preprint",)),
+]
+
+
+def paper(p: dict) -> str:
+    authors = ", ".join(f"<b>{esc(a['full'])}</b>" if a["me"] else esc(a["full"])
+                        for a in p["authors"])
+    venue = p.get("venue") or p.get("status") or ""
+    if p.get("volume"):
+        venue += f", {p['volume']}" + (f"({p['issue']})" if p.get("issue") else "")
+    link = p.get("web-link")
+    link_html = f'\n{INDENT}            <a href="{attr(link)}">Paper</a>' if link else ""
+    link_html += link_buttons(p["links"], f"{INDENT}            ")
+    cls = ' class="featured"' if p["featured"] else ""
+    return f"""{INDENT}    <li{cls}>
 {INDENT}        <b>{esc(p['title'])}</b><br>
 {INDENT}        {authors}<br>
 {INDENT}        <i>{esc(venue)}, {esc(p['year'])}</i><br>
 {INDENT}        <div class="links" style="margin-top: 4px;">{link_html}
 {INDENT}            <span class="paper-tag {p['type']}">{TAGS[p['type']]}</span>
 {INDENT}        </div>
-{INDENT}    </li>""")
-    body = "\n".join(out)
-    return f'{INDENT}<ul class="lead" style="list-style: none; padding-left: 0;">\n{body}\n{INDENT}</ul>'
+{INDENT}    </li>"""
+
+
+def papers(pubs: list) -> str:
+    pubs = [p for p in pubs if p["web"]]
+    out = []
+    if any(p["featured"] for p in pubs):
+        out.append(f'{INDENT}<p class="lead pub-note">Papers marked with a red bar are '
+                   f'part of my current research.</p>')
+    for title, types in PUB_GROUPS:
+        group = [p for p in pubs if p["type"] in types]
+        if not group:
+            continue
+        out.append(f'{INDENT}<p class="lead pub-group">{esc(title)}</p>')
+        out.append(f'{INDENT}<ul class="lead pub-list">')
+        out += [paper(p) for p in group]
+        out.append(f"{INDENT}</ul>")
+    return "\n".join(out)
+
+
+def link_buttons(links: list, indent: str) -> str:
+    """Pill buttons (same style as "Paper") for an item's slides, posters, etc."""
+    return "".join(
+        f'\n{indent}<a href="{attr(l["url"])}"'
+        + (' target="_blank"' if l["url"].lower().endswith(".pdf") else "")
+        + f'>{esc(l["label"])}</a>'
+        for l in links)
+
+
+def talks(items: list) -> str:
+    lis = []
+    for t in (t for t in items if t["web"]):
+        detail = " ".join(rich(b) for b in t.get("bullets", []))
+        detail_html = f'<br>\n{INDENT}        <span class="talk-detail">{detail}</span>' if detail else ""
+        buttons = link_buttons(t["links"], f"{INDENT}            ")
+        buttons_html = (f'\n{INDENT}        <div class="links" style="margin-top: 4px;">{buttons}'
+                        f'\n{INDENT}        </div>') if buttons else ""
+        lis.append(f"{INDENT}    <li style=\"margin-bottom: 8px;\"><b>{esc(t['title'])},</b> {esc(t['location'])}, "
+                   f"{esc(t['dates'])}{detail_html}{buttons_html}</li>")
+    body = "\n".join(lis)
+    return f'{INDENT}<ul class="lead">\n{body}\n{INDENT}</ul>'
 
 
 def awards(items: list) -> str:
@@ -181,6 +229,7 @@ def build_site(data: dict) -> None:
         "ABOUT": about(data["profile"]),
         "UPDATES": updates(data["news"]),
         "PAPERS": papers(data["publications"]),
+        "TALKS": talks(data["talks"]),
         "AWARDS": awards(data["awards"]),
         "ACTIVITIES": activities(data["service"]),
     }

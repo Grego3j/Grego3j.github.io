@@ -120,6 +120,30 @@
     .paper-tag.workshop {
         color: var(--tag-workshop);
     }
+    .pub-group {
+        font-size: 1.05rem;
+        font-style: italic;
+        margin: 18px 0 10px;
+    }
+    .pub-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    .pub-list li {
+        margin-bottom: 16px;
+        padding-left: 12px;
+        border-left: 3px solid transparent;
+    }
+    .pub-list li.featured {
+        border-left-color: var(--accent);
+    }
+    .pub-note {
+        font-size: 0.85rem;
+        opacity: 0.75;
+    }
+    .talk-detail {
+        opacity: 0.8;
+    }
     .theme-toggle {
         background: transparent;
         border: 1px solid rgba(255, 255, 255, 0.6);
@@ -168,13 +192,16 @@
                         <a class="nav-link" href="#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#selected-papers">Selected Papers</a>
+                        <a class="nav-link" href="#publications">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#selected-awards">Selected Awards</a>
+                        <a class="nav-link" href="#talks">Talks</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#professional-activities">Professional Activities</a>
+                        <a class="nav-link" href="#selected-awards">Awards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#service">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -206,7 +233,7 @@
                             <div class="links" style="margin-top: 8px;">
                                 <a href='https://www.linkedin.com/in/jonathan-d-gregory/'>LinkedIn</a>
                                 <a href='https://github.com/Grego3j'>GitHub</a>
-                                <a href='cv-short.pdf' target='_blank'>CV</a>
+                                <a href='cv-short.pdf' target='_blank'>Short CV</a>
                                 <a href='cv.pdf' target='_blank'>Full CV</a>
                                 <a href='https://scholar.google.com/citations?user=LylXir4AAAAJ&amp;hl=en'>Google Scholar</a>
                             </div>
@@ -214,11 +241,16 @@
                     </div>
                     <h3 class="subtitle">About Me</h3>
                     <p class="lead">I am a PhD student in Computer Science at the University of Wisconsin-Madison, where I am advised by <a href="https://patrickmcdaniel.org">Prof. Patrick McDaniel</a> in the <a href="https://madsp.cs.wisc.edu">Madison Security and Privacy Research Group</a>. Prior to beginning my graduate studies, I received bachelor's degrees in Computer Science, Cybersecurity, and Mathematics from Central Michigan University.</p>
-                    <p class="lead">My current research focuses on the security of multi-agent systems. My research interests also include:</p>
+                    <p class="lead">My current research focuses on the security of multi-agent systems. My research interests include:</p>
                     <ul class="lead">
-                        <li>Trustworthy artificial intelligence</li>
-                        <li>Adversarial machine learning</li>
-                        <li>Cybersecurity</li>
+                        <li>Multi-agent security</li>
+                        <li>Information-flow control</li>
+                        <li>AI security</li>
+                        <li>Secure and trustworthy AI</li>
+                        <li>Adversarial and robust machine learning</li>
+                        <li>Privacy-preserving machine learning</li>
+                        <li>Cybersecurity and cryptography</li>
+                        <li>Computer vision</li>
                     </ul>
                     <p class="lead">I am grateful to be supported as a NSF GRFP fellow.</p>
                 </div>
@@ -228,18 +260,22 @@
                 <div id="updates">
                     <h3 class="subtitle">Updates</h3>
                     <ul class="lead">
+                        <li><b>December 2026:</b> I presented our paper The Limits of Information-Flow Control Enforcement in Agentic AI Systems at <a href="https://aidcworkshop.github.io">AIDC 2026</a>, co-located with ACSAC in Los Angeles (<a href="talks/2026-aidc-slides.pdf">slides</a>).</li>
+                        <li><b>November 2026:</b> I presented a <a href="talks/2026-prism-poster.pdf">poster</a> and <a href="talks/2026-prism-lightning-talk.pdf">lightning talk</a> on information-flow control in multi-agent AI systems at the PRISM Annual Review at UC San Diego.</li>
                         <li><b>October 2026:</b> Our paper <a href="https://arxiv.org/abs/2611.10395">The Limits of Information-Flow Control Enforcement in Agentic AI Systems</a> was accepted to <a href="https://aidcworkshop.github.io">AIDC 2026</a> as a Work-in-progress (WIP) paper.</li>
                         <li><b>April 2026:</b> Our paper <a href="https://icml.cc/virtual/2026/poster/65238">Activation-Free Backbones for Image Recognition: Polynomial Alternatives within MetaFormer-Style Vision Models</a> was accepted to ICML 2026 as a poster presentation.</li>
                         <li><b>April 2026:</b> I was awarded the NSF Graduate Research Fellowship (GRFP) for 2026.</li>
                     </ul>
                 </div>
 
-                <!-- Selected Papers -->
+                <!-- Publications -->
                 <hr>
-                <div id="selected-papers">
-                    <h3 class="subtitle">Selected Papers</h3>
-                    <ul class="lead" style="list-style: none; padding-left: 0;">
-                        <li style="margin-bottom: 16px;">
+                <div id="publications">
+                    <h3 class="subtitle">Publications</h3>
+                    <p class="lead pub-note">Papers marked with a red bar are part of my current research.</p>
+                    <p class="lead pub-group">Conference and Workshop Papers</p>
+                    <ul class="lead pub-list">
+                        <li class="featured">
                             <b>Activation-Free Backbones for Image Recognition: Polynomial Alternatives within MetaFormer-Style Vision Models</b><br>
                             Jeffrey Wang, <b>Jonathan Gregory</b>, Grigorios Chrysos<br>
                             <i>International Conference on Machine Learning (ICML), 2026</i><br>
@@ -248,16 +284,104 @@
                                 <span class="paper-tag conference">Conference</span>
                             </div>
                         </li>
-                        <li style="margin-bottom: 16px;">
+                        <li class="featured">
                             <b>The Limits of Information-Flow Control Enforcement in Agentic AI Systems</b><br>
                             <b>Jonathan Gregory</b>, Kyle Domico, Kunyang Li, Jean-Charles Noirot Ferrand, Patrick McDaniel<br>
                             <i>Proceedings of the Inaugural Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026), 2026</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://arxiv.org/abs/2611.10395">Paper</a>
+                                <a href="talks/2026-aidc-slides.pdf" target="_blank">Slides</a>
                                 <span class="paper-tag workshop">Workshop</span>
                             </div>
                         </li>
-                        <li style="margin-bottom: 16px;">
+                        <li>
+                            <b>Autonomous Cyberattack with Security-Augmented Generative Artificial Intelligence</b><br>
+                            <b>Jonathan Gregory</b>, Qi Liao<br>
+                            <i>IEEE International Conference on Cyber Security and Resilience (CSR), 2024</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1109/csr61664.2024.10679470">Paper</a>
+                                <span class="paper-tag conference">Conference</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Adversarial Spam Generation Using Adaptive Gradient-Based Word Embedding Perturbations</b><br>
+                            <b>Jonathan Gregory</b>, Qi Liao<br>
+                            <i>IEEE International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings), 2023</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1109/aibthings58340.2023.10292495">Paper</a>
+                                <span class="paper-tag conference">Conference</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Evaluating the Effectiveness of an Object Detection Pipeline to Support Surveillance of Unintended Passage</b><br>
+                            S. M. Jagadeesan, J. Leh, <b>Jonathan Gregory</b>, J. Eickholt, D. P. Zielinski<br>
+                            <i>IEEE 3rd International Conference on Computing and Machine Intelligence (ICMI), 2024</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1109/icmi60790.2024.10585634">Paper</a>
+                                <span class="paper-tag conference">Conference</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="lead pub-group">Journal Articles</p>
+                    <ul class="lead pub-list">
+                        <li>
+                            <b>IoT VisPerNet: Adversarial Perturbation Visualization for IoT Networks</b><br>
+                            <b>Jonathan Gregory</b>, J. Auerbach, Qi Liao<br>
+                            <i>International Journal of Information Security, 25(1), 2025</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1007/s10207-025-01171-4">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>A Real-Time Fish Detection System for Partially Dewatered Fish to Support Selective Fish Passage</b><br>
+                            <b>Jonathan Gregory</b>, S. M. Miehls, J. L. Eickholt, D. P. Zielinski<br>
+                            <i>Sensors, 25(4), 2025</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.3390/s25041022">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Advancing Fisheries Research and Management with Computer Vision: A Survey of Recent Developments and Pending Challenges</b><br>
+                            J. Eickholt, <b>Jonathan Gregory</b>, K. Vemuri<br>
+                            <i>Fishes, 10(2), 2025</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.3390/fishes10020074">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Labeled Images of Emerged Salmonids in a Riverine Environment</b><br>
+                            S. M. Jagadeesan, <b>Jonathan Gregory</b>, J. Leh, J. Eickholt, D. P. Zielinski<br>
+                            <i>BMC Research Notes, 17(1), 2024</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1186/s13104-024-07012-2">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Bergman Kernels of Monomial Polyhedra</b><br>
+                            Debraj Chakrabarti, I. Cinzori, I. Gaidhane, <b>Jonathan Gregory</b>, M. Wright<br>
+                            <i>Journal of Mathematical Analysis and Applications, 531(1), 2024</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.1016/j.jmaa.2023.127723">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Semi-Automated Inquiry of Fish Launch Angle and Speed for Hazard Analysis</b><br>
+                            P. Nallamothu, <b>Jonathan Gregory</b>, J. Leh, D. P. Zielinski, J. L. Eickholt<br>
+                            <i>Fishes, 8(10), 2023</i><br>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="https://doi.org/10.3390/fishes8100476">Paper</a>
+                                <span class="paper-tag journal">Journal</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="lead pub-group">Preprints and Papers Under Review</p>
+                    <ul class="lead pub-list">
+                        <li class="featured">
                             <b>MESA: Prioritizing Vulnerable Communication Channels for Securing Multi-Agent Systems</b><br>
                             Kunyang Li, Kyle Domico, <b>Jonathan Gregory</b>, Patrick McDaniel<br>
                             <i>In submission, 2026</i><br>
@@ -269,6 +393,36 @@
                     </ul>
                 </div>
 
+                <!-- Talks -->
+                <hr>
+                <div id="talks">
+                    <h3 class="subtitle">Talks</h3>
+                    <ul class="lead">
+                        <li style="margin-bottom: 8px;"><b>Inaugural Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026),</b> Los Angeles, CA (co-located with ACSAC 2026), Dec. 7, 2026<br>
+                            <span class="talk-detail">Presented the work-in-progress paper "The Limits of Information-Flow Control Enforcement in Agentic AI Systems," showing that system design alone (direct links, isolating sensitive tools, and balancing utility against enforcement cost) reduces but cannot eliminate utility loss under information-flow control.</span>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="talks/2026-aidc-slides.pdf" target="_blank">Slides</a>
+                                <a href="https://aidcworkshop.github.io">Workshop</a>
+                            </div></li>
+                        <li style="margin-bottom: 8px;"><b>PRISM Annual Review 2026,</b> University of California San Diego, San Diego, CA, Nov. 4, 2026<br>
+                            <span class="talk-detail">Presented a poster and lightning talk, "The Limits of Information-Flow Control Enforcement in Agentic AI Systems," on how topology, agent count, and tool allocation shape utility loss and enforcement cost under information-flow control in multi-agent AI systems.</span>
+                            <div class="links" style="margin-top: 4px;">
+                                <a href="talks/2026-prism-lightning-talk.pdf" target="_blank">Slides</a>
+                                <a href="talks/2026-prism-poster.pdf" target="_blank">Poster</a>
+                            </div></li>
+                        <li style="margin-bottom: 8px;"><b>2024 IEEE International Conference on Cyber Security and Resilience (CSR),</b> London, UK, Sept. 2–4, 2024<br>
+                            <span class="talk-detail">Presented "Autonomous Cyberattack with Security-Augmented Generative Artificial Intelligence" on using a large language model to automate penetration testing.</span></li>
+                        <li style="margin-bottom: 8px;"><b>2024 IEEE 3rd International Conference on Computing and Machine Intelligence (ICMI),</b> Central Michigan University, Mount Pleasant, MI, Apr. 13–14, 2024<br>
+                            <span class="talk-detail">Supported the presentation of my lab's research "Evaluating the Effectiveness of an Object Detection Pipeline to Support Surveillance of Unintended Passage."</span></li>
+                        <li style="margin-bottom: 8px;"><b>2023 IEEE International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings),</b> Central Michigan University, Mount Pleasant, MI, Sept. 16–17, 2023<br>
+                            <span class="talk-detail">Presented "Adversarial Spam Generation Using Adaptive Gradient-Based Word Embedding Perturbations" on applications of adversarial machine learning to spam generation.</span></li>
+                        <li style="margin-bottom: 8px;"><b>American Fisheries Society 153rd Annual Meeting,</b> Grand Rapids, MI, Aug. 20–24, 2023<br>
+                            <span class="talk-detail">Delivered "Advances in Commodity Computing Software and Hardware to Aid Selective Passage" on technologies to support autonomous fish selection and monitoring.</span></li>
+                        <li style="margin-bottom: 8px;"><b>Young Mathematicians Conference 2023,</b> The Ohio State University, Columbus, OH, Aug. 15–17, 2023<br>
+                            <span class="talk-detail">Presented "Bergman Kernels of Higher-Dimensional Monomial Polyhedra" on a novel formula to explicitly compute the Bergman kernel of any n-dimensional monomial polyhedron.</span></li>
+                    </ul>
+                </div>
+
                 <!-- Selected Awards -->
                 <hr>
                 <div id="selected-awards">
@@ -276,17 +430,14 @@
                     <ul class="lead">
                         <li><b>Graduate Research Fellowship, National Science Foundation,</b> 2026</li>
                         <li><b>Academic Excellence Award, Honors Program, Central Michigan University,</b> 2025</li>
-                        <li><b>CMU Board of Trustees Award, Board of Trustees, Central Michigan University,</b> 2025</li>
                         <li><b>President's Award for Undergraduate Research and Creative Accomplishments, Office of the President, Central Michigan University,</b> 2025</li>
-                        <li><b>Richtmeyer-Foust Award, Department of Mathematics, Central Michigan University,</b> 2025</li>
-                        <li><b>Centralis Gold Award, Honors Program, Central Michigan University,</b> 2020</li>
                     </ul>
                 </div>
 
-                <!-- Professional Activities -->
+                <!-- Service -->
                 <hr>
-                <div id="professional-activities">
-                    <h3 class="subtitle">Professional Activities</h3>
+                <div id="service">
+                    <h3 class="subtitle">Service</h3>
                     <p class="lead"><b>Professional Service</b></p>
                     <ul class="lead">
                         <li><b>University of Wisconsin-Madison NSF GRFP Q&amp;A Panelist,</b> 2027</li>

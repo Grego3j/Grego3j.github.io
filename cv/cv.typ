@@ -10,7 +10,7 @@
 #let kind(items, k) = items.filter(it => it.kind == k)
 
 #section-education(data.education, variant: v)
-#section-paragraph("Research Interests", data.profile.interests)
+#section-paragraph("Research Interests", data.profile.interests-sentence)
 #section-entries("Research Experience", kind(data.experience, "research"), variant: v)
 #section-publications(data.publications, variant: v)
 #section-awards("Honors and Awards", data.awards, variant: v)

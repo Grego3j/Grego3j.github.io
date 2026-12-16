@@ -7,7 +7,10 @@
 // journal articles may set volume / issue / pages; conference papers pages / publisher.
 // doi / url: the paper link (doi wins in the CV, url wins on the website).
 // status:  free text for preprints, e.g. "In submission".
-// web: true lists it under "Selected Papers" on the website.
+// Every publication is listed on the website (set `web: false` to hide one);
+// featured: true highlights it there as part of your current research.
+// links:   extra buttons, e.g. ((label: "Code", url: "https://github.com/..."),
+//          (label: "Poster", url: "talks/icml-2026-poster.pdf"),)
 
 #let publications = (
   // ---- Conference and workshop papers ----
@@ -18,7 +21,7 @@
     venue: "International Conference on Machine Learning (ICML)",
     year: 2026,
     url: "https://icml.cc/virtual/2026/poster/65238",
-    web: true,
+    featured: true,
   ),
   (
     type: "workshop",
@@ -29,12 +32,13 @@
     month: "December",
     publisher: "IEEE",
     url: "https://arxiv.org/abs/2611.10395",
-    web: true,
+    links: ((label: "Slides", url: "talks/2026-aidc-slides.pdf"),),
+    featured: true,
   ),
   (
     type: "conference",
     title: "Autonomous Cyberattack with Security-Augmented Generative Artificial Intelligence",
-    authors: ("Gregory, Jonathan", "Liao, Q."),
+    authors: ("Gregory, Jonathan", "Liao, Qi"),
     venue: "IEEE International Conference on Cyber Security and Resilience (CSR)",
     year: 2024,
     pages: "270–275",
@@ -43,7 +47,7 @@
   (
     type: "conference",
     title: "Adversarial Spam Generation Using Adaptive Gradient-Based Word Embedding Perturbations",
-    authors: ("Gregory, Jonathan", "Liao, Q."),
+    authors: ("Gregory, Jonathan", "Liao, Qi"),
     venue: "IEEE International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings)",
     short-venue: "IEEE AIBThings",
     year: 2023,
@@ -65,7 +69,7 @@
   (
     type: "journal",
     title: "IoT VisPerNet: Adversarial Perturbation Visualization for IoT Networks",
-    authors: ("Gregory, Jonathan", "Auerbach, J.", "Liao, Q."),
+    authors: ("Gregory, Jonathan", "Auerbach, J.", "Liao, Qi"),
     venue: "International Journal of Information Security",
     year: 2025,
     volume: "25",
@@ -107,7 +111,7 @@
   (
     type: "journal",
     title: "Bergman Kernels of Monomial Polyhedra",
-    authors: ("Chakrabarti, D.", "Cinzori, I.", "Gaidhane, I.", "Gregory, Jonathan", "Wright, M."),
+    authors: ("Chakrabarti, Debraj", "Cinzori, I.", "Gaidhane, I.", "Gregory, Jonathan", "Wright, M."),
     venue: "Journal of Mathematical Analysis and Applications",
     year: 2024,
     volume: "531",
@@ -135,7 +139,6 @@
     status: "In submission",
     year: 2026,
     url: "https://arxiv.org/abs/2606.30602",
-    web: true,
-    short: false,
+    featured: true,
   ),
 )

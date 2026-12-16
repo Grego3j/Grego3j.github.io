@@ -28,7 +28,7 @@
     (label: "Website", url: "https://jonathan-d-gregory.com",
      display: "jonathan-d-gregory.com", cv: true, web: false),
     (label: "GitHub", url: "https://github.com/Grego3j", web: true),
-    (label: "CV", url: "cv-short.pdf", web: true),
+    (label: "Short CV", url: "cv-short.pdf", web: true),
     (label: "Full CV", url: "cv.pdf", web: true),
     (label: "Google Scholar", url: "https://scholar.google.com/citations?user=LylXir4AAAAJ&hl=en", web: true),
   ),
@@ -36,15 +36,20 @@
   // Website "About Me" paragraphs.
   bio: (
     "I am a PhD student in Computer Science at the University of Wisconsin-Madison, where I am advised by [Prof. Patrick McDaniel](https://patrickmcdaniel.org) in the [Madison Security and Privacy Research Group](https://madsp.cs.wisc.edu). Prior to beginning my graduate studies, I received bachelor's degrees in Computer Science, Cybersecurity, and Mathematics from Central Michigan University.",
-    "My current research focuses on the security of multi-agent systems. My research interests also include:",
-  ),
-  web-interests: (
-    "Trustworthy artificial intelligence",
-    "Adversarial machine learning",
-    "Cybersecurity",
+    "My current research focuses on the security of multi-agent systems. My research interests include:",
   ),
   bio-closing: "I am grateful to be supported as a NSF GRFP fellow.",
 
-  // CV "Research Interests" paragraph.
-  interests: "Multi-agent security, AI security, information-flow control, secure and trustworthy AI, adversarial and robust machine learning, privacy-preserving machine learning, cybersecurity, cryptography, and computer vision.",
+  // Research interests, most central first. The CV joins them into a
+  // sentence; the website shows them as a list under the bio.
+  interests: (
+    "Multi-agent security",
+    "Information-flow control",
+    "AI security",
+    "Secure and trustworthy AI",
+    "Adversarial and robust machine learning",
+    "Privacy-preserving machine learning",
+    "Cybersecurity and cryptography",
+    "Computer vision",
+  ),
 )
