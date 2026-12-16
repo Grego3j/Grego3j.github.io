@@ -193,7 +193,8 @@ def link_buttons(links: list, indent: str) -> str:
 def talks(items: list) -> str:
     lis = []
     for t in (t for t in items if t["web"]):
-        detail = " ".join(rich(b) for b in t.get("bullets", []))
+        detail = (f'{esc(t.get("format", "Talk"))}: &ldquo;{esc(t["work"])}&rdquo;'
+                  if t.get("work") else "")
         detail_html = f'<br>\n{INDENT}        <span class="talk-detail">{detail}</span>' if detail else ""
         buttons = link_buttons(t["links"], f"{INDENT}            ")
         buttons_html = (f'\n{INDENT}        <div class="links" style="margin-top: 4px;">{buttons}'

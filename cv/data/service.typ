@@ -4,6 +4,13 @@
 
 #let service = (
   (
+    group: "Session Chair",
+    title: "Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026)",
+    when: "2026",
+    url: "https://aidcworkshop.github.io",
+    web: true,
+  ),
+  (
     group: "Professional Service",
     title: "University of Wisconsin-Madison NSF GRFP Q&A Panelist",
     when: "2027",
@@ -32,6 +39,13 @@
     title: "NeurIPS 2026 Third Workshop on Agents in the Wild: Safety, Security, and Beyond",
     when: "2026",
     url: "https://agentwild-workshop.github.io/neurips2026/",
+    web: true,
+  ),
+  (
+    group: "Artifact Reviewer",
+    title: "27th Privacy Enhancing Technologies Symposium (PETS 2027), Artifact Review Committee",
+    when: "2027",
+    url: "https://www.petsymposium.org/cfp27.php",
     web: true,
   ),
   (

@@ -122,8 +122,13 @@
         let note = if "note" in it [ (#it.note)] else []
         line-item(_heading(it) + note, it.dates, above: 0.45em)
       } else {
-        entry(_heading(it), date: it.dates, sub: it.at("role", default: none),
-              bullets: it.at("bullets", default: ()))
+        // Bullets may be strings or (text:, cv:, short:) dicts.
+        let bullets = it.at("bullets", default: ()).filter(b => {
+          if type(b) == str { return true }
+          let cv = b.at("cv", default: true)
+          if variant == "short" { b.at("short", default: cv) } else { cv }
+        }).map(b => if type(b) == str { b } else { b.text })
+        entry(_heading(it), date: it.dates, sub: it.at("role", default: none), bullets: bullets)
       }
     }
   })
@@ -206,8 +211,11 @@
   "Conference Presentations",
   if compact { list(rich(summary)) } else {
     for t in pick(items, variant) {
-      entry(strong(t.title), date: t.dates, sub: t.location, sub-right: extra-links(t.links),
-            bullets: t.bullets)
+      entry(strong(t.title), date: t.dates, sub: t.location, sub-right: extra-links(t.links))
+      if "work" in t {
+        block(above: 0.35em, below: 0pt, pad(left: 1em,
+          [#t.at("format", default: "Talk"): "#t.work"]))
+      }
     }
   },
 )

@@ -9,6 +9,8 @@
 //          publications.html and talks.html list everything.)
 //
 // `note` is shown next to the heading in the short CV's one-line layout.
+// A bullet can be a plain string or (text: "...", short: false) to leave it
+// out of the short CV only.
 
 #let experience = (
   (
@@ -46,8 +48,8 @@
     bullets: (
       "Conducted original research on fish surveillance using deep learning, which led to the creation of 6 open-source, research-grade computer vision datasets and 5 peer-reviewed publications.",
       "Trained and evaluated deep computer vision models for fish detection and classification as part of contracted work for the Great Lakes Fishery Commission (GLFC) and the United States Geological Survey (USGS).",
-      "Applied machine learning technologies to support fish detection, invasive species identification, and selective fish passage at waterways managed by the GLFC and USGS.",
-      "Developed an edge computing platform to support deep learning-assisted surveillance of fish at a selective passage site.",
+      (text: "Applied machine learning technologies to support fish detection, invasive species identification, and selective fish passage at waterways managed by the GLFC and USGS.", short: false),
+      (text: "Developed an edge computing platform to support deep learning-assisted surveillance of fish at a selective passage site.", short: false),
       "Trained fish detection models that achieved a mean average precision above 96% and classification models that identified invasive sea lamprey and carp with high accuracy.",
     ),
   ),
