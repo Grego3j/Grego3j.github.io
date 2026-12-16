@@ -23,7 +23,7 @@
       (label: "Workshop", url: "https://aidcworkshop.github.io"),
     ),
     bullets: (
-      "Presented the work-in-progress paper \"The Limits of Information-Flow Control Enforcement in Agentic AI Systems,\" showing that system design alone (direct links, isolating sensitive tools, and balancing utility against enforcement cost) reduces but cannot eliminate utility loss under information-flow control.",
+      "Presented the work-in-progress paper \"The Limits of Information-Flow Control Enforcement for Agentic Systems,\" showing that system design alone (direct links, isolating sensitive tools, and balancing utility against enforcement cost) reduces but cannot eliminate utility loss under information-flow control.",
     ),
   ),
   (

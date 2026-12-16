@@ -25,7 +25,7 @@
   ),
   (
     type: "workshop",
-    title: "The Limits of Information-Flow Control Enforcement in Agentic AI Systems",
+    title: "The Limits of Information-Flow Control Enforcement for Agentic Systems",
     authors: ("Gregory, Jonathan", "Domico, Kyle", "Li, Kunyang", "Noirot Ferrand, Jean-Charles", "McDaniel, Patrick"),
     venue: "Proceedings of the Inaugural Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026)",
     year: 2026,

@@ -3,7 +3,7 @@
 #let news = (
   (
     date: "2026-12",
-    text: "I presented our paper The Limits of Information-Flow Control Enforcement in Agentic AI Systems at [AIDC 2026](https://aidcworkshop.github.io), co-located with ACSAC in Los Angeles ([slides](talks/2026-aidc-slides.pdf)).",
+    text: "I presented our paper The Limits of Information-Flow Control Enforcement for Agentic Systems at [AIDC 2026](https://aidcworkshop.github.io), co-located with ACSAC in Los Angeles ([slides](talks/2026-aidc-slides.pdf)).",
   ),
   (
     date: "2026-11",
@@ -11,7 +11,7 @@
   ),
   (
     date: "2026-10",
-    text: "Our paper [The Limits of Information-Flow Control Enforcement in Agentic AI Systems](https://arxiv.org/abs/2611.10395) was accepted to [AIDC 2026](https://aidcworkshop.github.io) as a Work-in-progress (WIP) paper.",
+    text: "Our paper [The Limits of Information-Flow Control Enforcement for Agentic Systems](https://arxiv.org/abs/2611.10395) was accepted to [AIDC 2026](https://aidcworkshop.github.io) as a Work-in-progress (WIP) paper.",
   ),
   (
     date: "2026-04",
