@@ -1,0 +1,41 @@
+# Rebuilds cv.pdf, cv-short.pdf, and index.html from cv/data whenever the
+# sources change, and commits the results so GitHub Pages serves them.
+name: Build CV and website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cv/**"
+      - "site/**"
+      - "build.py"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Build
+        run: python3 build.py
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv.pdf cv-short.pdf index.html
+          if git diff --cached --quiet; then
+            echo "Generated files are up to date."
+          else
+            git commit -m "Rebuild CV and website [skip ci]"
+            git push
+          fi

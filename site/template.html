@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- Template for index.html. Edit layout here; content comes from cv/data via build.py. -->
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="icon" type="image/png" href="images/uw-crest-color-web-digital.png">
+    <title><!--@NAME@--></title>
+    <style type="text/css">
+    :root {
+        --bg: #121212;
+        --surface: #1c1c1e;
+        --text: #e8e8e8;
+        --navbar-bg: var(--surface);
+        --navbar-border: var(--accent);
+        --accent: #ff5a5f;
+        --accent-hover: #ff8285;
+        --accent-contrast: #121212;
+        --tag-conference: #7aa2ff;
+        --tag-journal: #6fcf97;
+        --tag-preprint: #ffd166;
+        --tag-workshop: #c39bff;
+    }
+    [data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #212529;
+        --navbar-bg: #C5050C;
+        --accent: #C5050C;
+        --accent-hover: #9b0309;
+        --accent-contrast: #ffffff;
+        --tag-conference: #2f6fed;
+        --tag-journal: #1e874b;
+        --tag-preprint: #a86400;
+        --tag-workshop: #7b3fd1;
+    }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    img.profile {
+        border-radius: 50%;
+        width: 240px;
+        height: 240px;
+        object-fit: cover;
+    }
+    .lead {
+        font-size: 0.95rem;
+        text-align: left;
+        color: var(--text);
+    }
+    .subtitle {
+        font-size: 1.7rem;
+        text-align: left;
+    }
+    .title {
+        font-size: 2.2rem;
+        text-align: left;
+    }
+    .ttitle {
+        font-size: 1.2rem;
+        text-align: left;
+    }
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .links a {
+        display: inline-block;
+        margin: 3px 4px 3px 0;
+        padding: 2px 10px;
+        font-size: 0.85rem;
+        border: 1px solid var(--accent);
+        border-radius: 20px;
+        color: var(--accent);
+        text-decoration: none;
+    }
+    .links a:hover {
+        background-color: var(--accent);
+        color: var(--accent-contrast);
+        text-decoration: none;
+    }
+    a {
+        color: var(--accent);
+    }
+    a:hover {
+        color: var(--accent-hover);
+    }
+    hr {
+        border-color: var(--accent);
+        opacity: 0.3;
+    }
+    .navbar {
+        border-bottom: 2px solid var(--navbar-border);
+    }
+    .paper-tag {
+        display: inline-block;
+        margin: 3px 4px 3px 0;
+        padding: 2px 10px;
+        font-size: 0.85rem;
+        border: 1px solid currentColor;
+        border-radius: 20px;
+        vertical-align: middle;
+    }
+    .paper-tag.conference {
+        color: var(--tag-conference);
+    }
+    .paper-tag.journal {
+        color: var(--tag-journal);
+    }
+    .paper-tag.preprint {
+        color: var(--tag-preprint);
+    }
+    .paper-tag.workshop {
+        color: var(--tag-workshop);
+    }
+    .theme-toggle {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        color: #ffffff;
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        line-height: 1.2;
+    }
+    .theme-toggle:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+    </style>
+    <script>
+      // Applied before first paint to avoid a flash of the wrong theme.
+      (function () {
+        var stored = localStorage.getItem('theme');
+        var theme = stored === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-141257534-1');
+    </script>
+</head>
+
+<body style="padding-top: 60px;">
+
+    <!-- Navigation Menu -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--navbar-bg);">
+        <div class="container">
+            <a class="navbar-brand" href="#"><!--@NAME@--></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about-me">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#updates">Updates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#selected-papers">Selected Papers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#selected-awards">Selected Awards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#professional-activities">Professional Activities</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ml-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top:10px;">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+
+                <!-- About Me -->
+                <div id="about-me" style="margin-top: 30px;">
+<!--@HEADER@-->
+<!--@ABOUT@-->
+                </div>
+
+                <!-- Updates -->
+                <hr>
+                <div id="updates">
+                    <h3 class="subtitle">Updates</h3>
+<!--@UPDATES@-->
+                </div>
+
+                <!-- Selected Papers -->
+                <hr>
+                <div id="selected-papers">
+                    <h3 class="subtitle">Selected Papers</h3>
+<!--@PAPERS@-->
+                </div>
+
+                <!-- Selected Awards -->
+                <hr>
+                <div id="selected-awards">
+                    <h3 class="subtitle">Selected Awards</h3>
+<!--@AWARDS@-->
+                </div>
+
+                <!-- Professional Activities -->
+                <hr>
+                <div id="professional-activities">
+                    <h3 class="subtitle">Professional Activities</h3>
+<!--@ACTIVITIES@-->
+                </div>
+            </div>
+            <div class="col-md-2"></div>
+        </div>
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        var toggle = document.getElementById('themeToggle');
+        function render(theme) {
+            toggle.textContent = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+        }
+        render(document.documentElement.getAttribute('data-theme'));
+        toggle.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            render(next);
+        });
+      })();
+    </script>
+</body>
+
+</html>
