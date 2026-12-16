@@ -8,7 +8,8 @@ cv/data.typ        <- loads and normalizes the data (dates, author names, flags)
 cv/template.typ    <- CV layout and section functions
 cv/cv.typ          <- full CV        -> cv.pdf
 cv/cv-short.typ    <- 2-page CV      -> cv-short.pdf
-site/template.html <- website layout -> index.html (content filled in by build.py)
+site/template.html <- website page shell (head, nav, theme)
+site/pages/*.html  <- website page bodies -> index.html, publications.html, talks.html
 build.py           <- builds all three outputs
 ```
 
@@ -21,7 +22,8 @@ build.py           <- builds all three outputs
    commits them. Run `git pull` afterwards to fetch that commit.
 
 `python3 build.py --site` rebuilds only `index.html`.
-Do not edit `index.html` by hand; it is overwritten.
+Do not edit the generated `.html` files in the root by hand; they are
+overwritten. To add a website page, add a body to `site/pages/`.
 
 ## Where an item appears
 
@@ -53,6 +55,13 @@ links: (
 
 It appears as a button on the website and as a small link in the full CV
 (which uses the full https:// address, so the PDF's links work anywhere).
+
+## What the home page shows
+
+The home page keeps each section short: it shows items from this year and
+last year, plus anything marked `highlight: true` (e.g. GRFP, ICML).
+`publications.html` and `talks.html` list everything. The GitHub Action also
+rebuilds monthly, so old items drop off the home page on their own.
 
 ## Text formatting
 

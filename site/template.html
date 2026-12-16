@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Template for index.html. Edit layout here; content comes from cv/data via build.py. -->
+<!-- Page shell shared by every page. Page bodies are in site/pages/; content comes from cv/data via build.py. -->
 <html lang="en">
 
 <head>
@@ -9,7 +9,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <link rel="icon" type="image/png" href="images/uw-crest-color-web-digital.png">
-    <title><!--@NAME@--></title>
+    <title><!--@TITLE@--></title>
     <style type="text/css">
     :root {
         --bg: #121212;
@@ -144,6 +144,10 @@
     .talk-detail {
         opacity: 0.8;
     }
+    .see-all {
+        font-weight: bold;
+        margin-top: -4px;
+    }
     .theme-toggle {
         background: transparent;
         border: 1px solid rgba(255, 255, 255, 0.6);
@@ -179,29 +183,29 @@
     <!-- Navigation Menu -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--navbar-bg);">
         <div class="container">
-            <a class="navbar-brand" href="#"><!--@NAME@--></a>
+            <a class="navbar-brand" href="<!--@HOME@-->#"><!--@NAME@--></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav align-items-lg-center">
                     <li class="nav-item">
-                        <a class="nav-link" href="#about-me">About Me</a>
+                        <a class="nav-link" href="<!--@HOME@-->#about-me">About Me</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#updates">Updates</a>
+                        <a class="nav-link" href="<!--@HOME@-->#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#publications">Publications</a>
+                        <a class="nav-link" href="<!--@HOME@-->#publications">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#talks">Talks</a>
+                        <a class="nav-link" href="<!--@HOME@-->#talks">Talks</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#selected-awards">Awards</a>
+                        <a class="nav-link" href="<!--@HOME@-->#selected-awards">Awards</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#service">Service</a>
+                        <a class="nav-link" href="<!--@HOME@-->#service">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -217,47 +221,7 @@
         <div class="row">
             <div class="col-md-2"></div>
             <div class="col-md-8">
-
-                <!-- About Me -->
-                <div id="about-me" style="margin-top: 30px;">
-<!--@HEADER@-->
-<!--@ABOUT@-->
-                </div>
-
-                <!-- Updates -->
-                <hr>
-                <div id="updates">
-                    <h3 class="subtitle">Updates</h3>
-<!--@UPDATES@-->
-                </div>
-
-                <!-- Publications -->
-                <hr>
-                <div id="publications">
-                    <h3 class="subtitle">Publications</h3>
-<!--@PAPERS@-->
-                </div>
-
-                <!-- Talks -->
-                <hr>
-                <div id="talks">
-                    <h3 class="subtitle">Talks</h3>
-<!--@TALKS@-->
-                </div>
-
-                <!-- Selected Awards -->
-                <hr>
-                <div id="selected-awards">
-                    <h3 class="subtitle">Selected Awards</h3>
-<!--@AWARDS@-->
-                </div>
-
-                <!-- Service -->
-                <hr>
-                <div id="service">
-                    <h3 class="subtitle">Service</h3>
-<!--@ACTIVITIES@-->
-                </div>
+<!--@BODY@-->
             </div>
             <div class="col-md-2"></div>
         </div>

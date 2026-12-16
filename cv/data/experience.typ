@@ -4,6 +4,9 @@
 //   cv:    show in the full CV (cv.pdf).              Default: true
 //   short: show in the short CV (cv-short.pdf).       Default: same as cv
 //   web:   show on the website.                       Default: false
+//   highlight: keep on the website's home page after it is 2+ years old.
+//          (The home page otherwise shows only this year and last year;
+//          publications.html and talks.html list everything.)
 //
 // `note` is shown next to the heading in the short CV's one-line layout.
 

@@ -50,7 +50,13 @@
 
 #let _flags(it) = {
   let cv = it.at("cv", default: true)
-  (cv: cv, short: it.at("short", default: cv), web: it.at("web", default: false))
+  (
+    cv: cv,
+    short: it.at("short", default: cv),
+    web: it.at("web", default: false),
+    // Keep on the website's home page even once it is more than 2 years old.
+    highlight: it.at("highlight", default: false),
+  )
 }
 
 // Extra links (slides, posters, code, ...). A relative url such as

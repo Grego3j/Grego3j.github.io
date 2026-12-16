@@ -8,6 +8,7 @@
     title: "Graduate Research Fellowship",
     org: "National Science Foundation",
     date: "2026-04",
+    highlight: true,
     description: "Nationally competitive fellowship awarded to outstanding graduate students in STEM and STEM-related social sciences. Provides three years of support to pursue self-directed research.",
     short: true, web: true,
   ),

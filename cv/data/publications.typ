@@ -9,6 +9,8 @@
 // status:  free text for preprints, e.g. "In submission".
 // Every publication is listed on the website (set `web: false` to hide one);
 // featured: true highlights it there as part of your current research.
+// highlight: true keeps it on the home page after it is 2+ years old
+//          (all papers are always listed on publications.html).
 // links:   extra buttons, e.g. ((label: "Code", url: "https://github.com/..."),
 //          (label: "Poster", url: "talks/icml-2026-poster.pdf"),)
 
@@ -22,6 +24,7 @@
     year: 2026,
     url: "https://icml.cc/virtual/2026/poster/65238",
     featured: true,
+    highlight: true,
   ),
   (
     type: "workshop",
