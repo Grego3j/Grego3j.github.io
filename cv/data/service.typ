@@ -11,7 +11,7 @@
     web: true,
   ),
   (
-    group: "Professional Service",
+    group: "Outreach and Mentoring",
     title: "University of Wisconsin-Madison NSF GRFP Q&A Panelist",
     when: "2027",
     links: (
@@ -42,8 +42,8 @@
     web: true,
   ),
   (
-    group: "Artifact Reviewer",
-    title: "27th Privacy Enhancing Technologies Symposium (PETS 2027), Artifact Review Committee",
+    group: "Artifact Review Committee",
+    title: "27th Privacy Enhancing Technologies Symposium (PETS 2027)",
     when: "2027",
     url: "https://www.petsymposium.org/cfp27.php",
     web: true,

@@ -9,7 +9,7 @@ cv/template.typ    <- CV layout and section functions
 cv/cv.typ          <- full CV        -> cv.pdf
 cv/cv-short.typ    <- 2-page CV      -> cv-short.pdf
 site/template.html <- website page shell (head, nav, theme)
-site/pages/*.html  <- website page bodies -> index.html, publications.html, talks.html
+site/pages/*.html  <- website page bodies -> index.html, publications.html, talks.html, service.html
 build.py           <- builds all three outputs
 ```
 
@@ -40,6 +40,14 @@ Publications (all of `publications.typ`; `featured: true` adds a red bar),
 Talks (all of `talks.typ`), Selected Awards (`awards.typ`, `web: true`), and
 Service (`service.typ`, `web: true`). Publications and talks are on the site
 unless they say `web: false`; everything else only with `web: true`.
+
+## Paper buttons
+
+Each paper on the website gets buttons from its data in `publications.typ`:
+`url` (Paper), `arxiv` (arXiv), `doi` (DOI), `code` (Code), any extra `links`,
+an Abstract toggle when `abstract` is set, and a Cite toggle with BibTeX that
+build.py generates. News items take a `type` (Paper, Talk, Service, Award)
+shown as a label.
 
 ## Slides, posters, and other files
 

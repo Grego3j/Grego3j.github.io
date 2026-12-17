@@ -155,7 +155,7 @@
   [.]
   if p.link != none and not compact {
     h(0.4em)
-    _link(p.link, text(8.5pt, if "doi" in p [DOI] else [Link]))
+    _link(p.link, text(8.5pt, if "doi" in p [DOI] else if p.link == p.arxiv-url [arXiv] else [Link]))
   }
   if p.links.len() > 0 and not compact {
     text(fill: muted, 8.5pt, " · ")

@@ -31,6 +31,10 @@
     (label: "Short CV", url: "cv-short.pdf", web: true),
     (label: "Full CV", url: "cv.pdf", web: true),
     (label: "Google Scholar", url: "https://scholar.google.com/citations?user=LylXir4AAAAJ&hl=en", web: true),
+    (label: "ORCID", url: "https://orcid.org/0009-0003-5958-9438", web: true),
+    (label: "DBLP", url: "https://dblp.org/pid/294/6764.html", web: true),
+    // The email button is assembled by JavaScript so bots can't scrape it.
+    (label: "Email", email: true, web: true),
   ),
 
   // Website "About Me" paragraphs.

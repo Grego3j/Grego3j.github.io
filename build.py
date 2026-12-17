@@ -93,12 +93,16 @@ def on_home(item: dict) -> bool:
 
 
 def header(p: dict) -> str:
-    links = "\n".join(
-        f"{INDENT}            <a href='{attr(l['url'])}'"
-        + (" target='_blank'" if l["url"].endswith(".pdf") else "")
-        + f">{esc(l['label'])}</a>"
-        for l in p["links"] if l.get("web")
-    )
+    def profile_link(l: dict) -> str:
+        if l.get("email"):
+            # Assembled by the page's JavaScript so the address isn't in the HTML.
+            user, domain = p["email"].split("@")
+            return (f"{INDENT}            <a href='#' class='js-email' "
+                    f"data-u='{attr(user[::-1])}' data-d='{attr(domain[::-1])}'>{esc(l['label'])}</a>")
+        target = " target='_blank'" if l["url"].endswith(".pdf") else ""
+        return f"{INDENT}            <a href='{attr(l['url'])}'{target}>{esc(l['label'])}</a>"
+
+    links = "\n".join(profile_link(l) for l in p["links"] if l.get("web"))
     lines = "<br>\n".join(f"{INDENT}            {esc(x)}" for x in p["headline"])
     return f"""{INDENT}<div class="row align-items-center" style="margin-bottom: 16px;">
 {INDENT}    <div class="col-auto">
@@ -127,7 +131,10 @@ def about(p: dict) -> str:
 
 
 def updates(news: list) -> str:
-    items = "\n".join(f"{INDENT}    <li><b>{esc(n['date-long'])}:</b> {rich(n['text'])}</li>"
+    def tag(n: dict) -> str:
+        t = n.get("type")
+        return f'<span class="news-tag {t.lower()}">{esc(t)}</span> ' if t else ""
+    items = "\n".join(f"{INDENT}    <li>{tag(n)}<b>{esc(n['date-long'])}:</b> {rich(n['text'])}</li>"
                       for n in news)
     return f'{INDENT}<ul class="lead">\n{items}\n{INDENT}</ul>'
 
@@ -144,23 +151,70 @@ PUB_GROUPS = [
 ]
 
 
+def bibtex(p: dict) -> str:
+    """BibTeX entry generated from the publication data."""
+    first = p["authors"][0]["family"].split()[-1].lower()
+    word = next((w for w in re.findall(r"[A-Za-z]+", p["title"])
+                 if w.lower() not in {"a", "an", "the", "of", "on", "for", "in"}), "paper")
+    key = f"{first}{p['year']}{word.lower()}"
+    kind = {"conference": "inproceedings", "workshop": "inproceedings",
+            "journal": "article", "preprint": "misc"}[p["type"]]
+    fields = [("title", "{" + p["title"] + "}"),
+              ("author", " and ".join(f"{a['family']}, {a['given']}" for a in p["authors"]))]
+    if kind == "inproceedings" and p.get("venue"):
+        fields.append(("booktitle", p["venue"]))
+    if kind == "article":
+        fields.append(("journal", p["venue"]))
+    for f in ("volume", "pages", "publisher", "month"):
+        if p.get(f):
+            fields.append((f, p[f].replace("–", "--")))
+    if p.get("issue"):
+        fields.append(("number", p["issue"]))
+    fields.append(("year", p["year"]))
+    if p.get("doi"):
+        fields.append(("doi", p["doi"]))
+    if p.get("arxiv"):
+        fields += [("eprint", p["arxiv"]), ("archivePrefix", "arXiv")]
+    if p.get("status"):
+        fields.append(("note", p["status"]))
+    if p.get("url") and not p.get("doi"):
+        fields.append(("url", p["url"]))
+    body = ",\n".join(f"  {k} = {{{v}}}" for k, v in fields)
+    return f"@{kind}{{{key},\n{body}\n}}"
+
+
 def paper(p: dict) -> str:
     authors = ", ".join(f"<b>{esc(a['full'])}</b>" if a["me"] else esc(a["full"])
                         for a in p["authors"])
     venue = p.get("venue") or p.get("status") or ""
     if p.get("volume"):
         venue += f", {p['volume']}" + (f"({p['issue']})" if p.get("issue") else "")
-    link = p.get("web-link")
-    link_html = f'\n{INDENT}            <a href="{attr(link)}">Paper</a>' if link else ""
-    link_html += link_buttons(p["links"], f"{INDENT}            ")
+    i = f"{INDENT}            "
+    buttons = []
+    if p.get("url") and p["url"] != p.get("arxiv-url"):
+        buttons.append(("Paper", p["url"]))
+    if p.get("arxiv-url"):
+        buttons.append(("arXiv", p["arxiv-url"]))
+    if p.get("doi-url"):
+        buttons.append(("DOI", p["doi-url"]))
+    link_html = "".join(f'\n{i}<a href="{attr(u)}">{l}</a>' for l, u in buttons)
+    link_html += link_buttons(p["links"], i)
+    # Abstract / Cite toggles; ids are unique per page.
+    uid = re.sub(r"\W", "", bibtex(p).split("{", 1)[1].split(",", 1)[0])
+    panels = ""
+    if p.get("abstract"):
+        link_html += f'\n{i}<button type="button" class="toggle" data-target="abs-{uid}">Abstract</button>'
+        panels += f'\n{INDENT}        <div class="panel" id="abs-{uid}" hidden><p>{esc(p["abstract"])}</p></div>'
+    link_html += f'\n{i}<button type="button" class="toggle" data-target="bib-{uid}">Cite</button>'
+    panels += f'\n{INDENT}        <div class="panel" id="bib-{uid}" hidden><pre>{esc(bibtex(p))}</pre></div>'
     cls = ' class="featured"' if p["featured"] else ""
     return f"""{INDENT}    <li{cls}>
 {INDENT}        <b>{esc(p['title'])}</b><br>
 {INDENT}        {authors}<br>
 {INDENT}        <i>{esc(venue)}, {esc(p['year'])}</i><br>
 {INDENT}        <div class="links" style="margin-top: 4px;">{link_html}
-{INDENT}            <span class="paper-tag {p['type']}">{TAGS[p['type']]}</span>
-{INDENT}        </div>
+{i}<span class="paper-tag {p['type']}">{TAGS[p['type']]}</span>
+{INDENT}        </div>{panels}
 {INDENT}    </li>"""
 
 
@@ -233,6 +287,16 @@ def activities(items: list) -> str:
     return "\n".join(out)
 
 
+def teaching(items: list) -> str:
+    lis = []
+    for t in (t for t in items if t.get("kind") == "teaching" and t["cv"]):
+        bullets = [b if isinstance(b, str) else b["text"] for b in t.get("bullets", [])]
+        detail = " ".join(rich(b) for b in bullets)
+        lis.append(f"{INDENT}    <li style=\"margin-bottom: 8px;\"><b>{esc(t['title'])}, {esc(t['org'])},</b> "
+                   f"{esc(t['dates'])}<br>\n{INDENT}        <span class=\"talk-detail\">{detail}</span></li>")
+    return f'{INDENT}<ul class="lead">\n' + "\n".join(lis) + f"\n{INDENT}</ul>"
+
+
 # ------------------------------------------------------------------ main ----
 
 def fill(text: str, parts: dict) -> str:
@@ -265,6 +329,8 @@ def build_site(data: dict) -> None:
         "TALKS_COUNT": str(len(talk_list)),
         "AWARDS": awards(home(data["awards"])),
         "ACTIVITIES": activities(home(data["service"])),
+        "ACTIVITIES_ALL": activities(data["service"]),
+        "TEACHING": teaching(data["experience"]),
     }
     for src in sorted(PAGES.glob("*.html")):
         body = src.read_text()

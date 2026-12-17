@@ -31,8 +31,8 @@
     title: "Privacy-Preserving ML Research",
     org: "University of Wisconsin-Madison",
     role: "Research Collaborator with Prof. Grigoris Chrysos",
-    start: "2026-10",
-    end: "present",
+    start: "2025-10",
+    end: "2026-08",
     bullets: (
       "Proposed and ran encryption experiments for activation-free, polynomial vision models designed to run under fully homomorphic encryption (FHE).",
       "Co-authored a publication on this research accepted to the Forty-Third International Conference on Machine Learning (ICML 2026).",

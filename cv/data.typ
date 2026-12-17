@@ -90,10 +90,18 @@
 }
 
 #let _pub(p) = {
-  let link = if "doi" in p { "https://doi.org/" + p.doi } else { p.at("url", default: none) }
+  let arxiv-url = if "arxiv" in p { "https://arxiv.org/abs/" + p.arxiv } else { none }
+  let doi-url = if "doi" in p { "https://doi.org/" + p.doi } else { none }
+  // CV link: DOI, else the paper's own url, else arXiv.
+  let link = if doi-url != none { doi-url } else { p.at("url", default: arxiv-url) }
   let web-link = p.at("url", default: link)
+  let n = _norm((web: true, featured: false) + p)
+  let code = if "code" in p { ((label: "Code", url: p.code, abs-url: p.code),) } else { () }
   // Publications and talks are on the website unless they say `web: false`.
-  _norm((web: true, featured: false) + p) + (
+  n + (
+    arxiv-url: arxiv-url,
+    doi-url: doi-url,
+    links: code + n.links,
     authors: p.authors.map(_author),
     link: link,
     web-link: web-link,

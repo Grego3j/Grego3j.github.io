@@ -144,6 +144,54 @@
     .talk-detail {
         opacity: 0.8;
     }
+    .links button.toggle {
+        display: inline-block;
+        margin: 3px 4px 3px 0;
+        padding: 2px 10px;
+        font-size: 0.85rem;
+        border: 1px dashed var(--accent);
+        border-radius: 20px;
+        color: var(--accent);
+        background: transparent;
+        cursor: pointer;
+        line-height: 1.5;
+    }
+    .links button.toggle:hover,
+    .links button.toggle[aria-expanded="true"] {
+        background-color: var(--accent);
+        color: var(--accent-contrast);
+    }
+    .panel {
+        margin-top: 6px;
+        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        background-color: var(--surface);
+        font-size: 0.9rem;
+    }
+    .panel p {
+        margin: 0;
+    }
+    .panel pre {
+        margin: 0;
+        color: var(--text);
+        white-space: pre-wrap;
+        font-size: 0.8rem;
+    }
+    .news-tag {
+        display: inline-block;
+        min-width: 62px;
+        padding: 0 8px;
+        margin-right: 4px;
+        font-size: 0.75rem;
+        text-align: center;
+        border: 1px solid currentColor;
+        border-radius: 20px;
+        vertical-align: 1px;
+    }
+    .news-tag.paper { color: var(--tag-conference); }
+    .news-tag.talk { color: var(--tag-workshop); }
+    .news-tag.service { color: var(--tag-journal); }
+    .news-tag.award { color: var(--tag-preprint); }
     .see-all {
         font-weight: bold;
         margin-top: -4px;
@@ -196,16 +244,16 @@
                         <a class="nav-link" href="./#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="./#publications">Publications</a>
+                        <a class="nav-link" href="publications.html">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="./#talks">Talks</a>
+                        <a class="nav-link" href="talks.html">Talks</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="./#selected-awards">Awards</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="./#service">Service</a>
+                        <a class="nav-link" href="service.html">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -265,6 +313,22 @@
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script>
+      // Abstract / Cite toggles.
+      document.querySelectorAll('button.toggle').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', function () {
+          var panel = document.getElementById(b.dataset.target);
+          panel.hidden = !panel.hidden;
+          b.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+      });
+      // Email links: the address is stored reversed and assembled here.
+      document.querySelectorAll('a.js-email').forEach(function (a) {
+        var rev = function (s) { return s.split('').reverse().join(''); };
+        a.href = 'mailto:' + rev(a.dataset.u) + '@' + rev(a.dataset.d);
+      });
+    </script>
     <script>
       (function () {
         var toggle = document.getElementById('themeToggle');

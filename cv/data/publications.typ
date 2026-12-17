@@ -6,6 +6,10 @@
 // venue:   full venue name; `short-venue` is used in the short CV if present.
 // journal articles may set volume / issue / pages; conference papers pages / publisher.
 // doi / url: the paper link (doi wins in the CV, url wins on the website).
+// arxiv:   arXiv id, e.g. "2611.10395" (adds an arXiv button).
+// code:    code repository URL (adds a Code button on the site and in the CV).
+// abstract: shown behind an "Abstract" button on the website. Paste it from
+//          the paper. A "Cite" button with generated BibTeX is always shown.
 // status:  free text for preprints, e.g. "In submission".
 // Every publication is listed on the website (set `web: false` to hide one);
 // featured: true highlights it there as part of your current research.
@@ -23,6 +27,8 @@
     venue: "International Conference on Machine Learning (ICML)",
     year: 2026,
     url: "https://icml.cc/virtual/2026/poster/65238",
+    code: "https://github.com/jjwang8/PolyNeXt",
+    links: ((label: "Project", url: "https://jjwang8.github.io/PolyNeXt/"),),
     featured: true,
     highlight: true,
   ),
@@ -34,8 +40,10 @@
     year: 2026,
     month: "December",
     publisher: "IEEE",
-    url: "https://arxiv.org/abs/2611.10395",
+    arxiv: "2611.10395",
+    code: "https://github.com/Grego3j/The-Limits-of-Information-Flow-Control-Enforcement-in-Agentic-Systems",
     links: ((label: "Slides", url: "talks/2026-aidc-slides.pdf"),),
+    abstract: "Information-flow control (IFC) is a promising approach to enforce policy in agentic AI systems. However, IFC suffers from label creep, a phenomenon where monotonically increasing security labels propagate through a system and progressively limit its utility. Label creep in agentic AI systems can be mitigated using two major strategies: (1) improved system design and (2) label declassification. In this paper, we characterize how far system design alone can mitigate label creep in agentic systems. Specifically, we measure how system topology, scale, and agent composition affect utility loss and security enforcement cost proxies for conservative IFC enforcement in a stateful agentic system simulator. We develop a pipeline to systematically vary these features and measure their impacts on label propagation. Our results demonstrate strong associations between structural graph features and our IFC utility loss metric (up to a Spearman correlation |ρ| of 0.96) and show that system size and tool allocation substantially affect how labels propagate. These findings identify design choices to reduce IFC utility loss, but they also demonstrate that system design alone cannot fully prevent utility loss due to monotonic label propagation. This motivates the development of label declassification mechanisms that aid these design choices and diminish IFC utility cost.",
     featured: true,
   ),
   (
@@ -137,11 +145,12 @@
   // ---- Preprints ----
   (
     type: "preprint",
-    title: "MESA: Prioritizing Vulnerable Communication Channels for Securing Multi-Agent Systems",
+    title: "MESA: Prioritizing Security-Critical Communication Channels in Multi-Agent Systems",
     authors: ("Li, Kunyang", "Domico, Kyle", "Gregory, Jonathan", "McDaniel, Patrick"),
     status: "In submission",
     year: 2026,
-    url: "https://arxiv.org/abs/2606.30602",
+    arxiv: "2606.30602",
+    abstract: "Today, multi-agent systems (MAS) are becoming increasingly capable by exchanging, critiquing, and aggregating intermediate information. However, this internal communication is both a source of capability and an emerging attack surface. Harmful content can be transformed and propagated through messages among legitimate agents. Applying costly defenses everywhere incurs latency and performance degradation. A question therefore arises: which inter-agent information flows should defenders prioritize? In this paper, we introduce MESA, a novel allocation layer that ranks internal communication channels by security criticality. MESA requires no attack traces; it combines lightweight graph-theoretic features from the communication topology with workflow-aware features capturing runtime behavior from execution probes. Our study spans eight topologies, three application domains, five standard open-weight models, and diverse attack configurations. In customer service, monitoring the top 10% of MESA-ranked channels covers more than twice as many successful attacks as random allocation. Further, integrated with a runtime detector, MESA prevents approximately 18.2 percentage points more attacks while maintaining 93.3% accuracy. Results hold under adaptive attackers and transfer to LangGraph, a real-world orchestration framework. Together, these results show that security-critical information flows are often concentrated in MAS and can be identified without attack traces, enabling effective edge-level defense allocation.",
     featured: true,
   ),
 )
