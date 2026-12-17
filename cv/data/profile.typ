@@ -21,20 +21,22 @@
   ),
 
   // `cv: true` puts the link in the CV header (shown as `display`);
-  // `web: true` makes it a button on the website.
+  // `web: true` makes it a button on the website; `icon` is a Font Awesome
+  // (fontawesome.com/icons) or Academicons (jpswalsh.github.io/academicons)
+  // class shown on that button.
   links: (
-    (label: "LinkedIn", url: "https://www.linkedin.com/in/jonathan-d-gregory/",
+    (label: "LinkedIn", icon: "fa-brands fa-linkedin", url: "https://www.linkedin.com/in/jonathan-d-gregory/",
      display: "www.linkedin.com/in/jonathan-d-gregory", cv: true, web: true),
     (label: "Website", url: "https://jonathan-d-gregory.com",
      display: "jonathan-d-gregory.com", cv: true, web: false),
-    (label: "GitHub", url: "https://github.com/Grego3j", web: true),
-    (label: "Short CV", url: "cv-short.pdf", web: true),
-    (label: "Full CV", url: "cv.pdf", web: true),
-    (label: "Google Scholar", url: "https://scholar.google.com/citations?user=LylXir4AAAAJ&hl=en", web: true),
-    (label: "ORCID", url: "https://orcid.org/0009-0003-5958-9438", web: true),
-    (label: "DBLP", url: "https://dblp.org/pid/294/6764.html", web: true),
+    (label: "GitHub", icon: "fa-brands fa-github", url: "https://github.com/Grego3j", web: true),
+    (label: "Short CV", icon: "fa-solid fa-file-lines", url: "cv-short.pdf", web: true),
+    (label: "Full CV", icon: "ai ai-cv", url: "cv.pdf", web: true),
+    (label: "Google Scholar", icon: "ai ai-google-scholar", url: "https://scholar.google.com/citations?user=LylXir4AAAAJ&hl=en", web: true),
+    (label: "ORCID", icon: "ai ai-orcid", url: "https://orcid.org/0009-0003-5958-9438", web: true),
+    (label: "DBLP", icon: "ai ai-dblp", url: "https://dblp.org/pid/294/6764.html", web: true),
     // The email button is assembled by JavaScript so bots can't scrape it.
-    (label: "Email", email: true, web: true),
+    (label: "Email", icon: "fa-solid fa-envelope", email: true, web: true),
   ),
 
   // Website "About Me" paragraphs.

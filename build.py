@@ -93,14 +93,18 @@ def on_home(item: dict) -> bool:
 
 
 def header(p: dict) -> str:
+    def label(l: dict) -> str:
+        icon = f'<i class="{attr(l["icon"])}" aria-hidden="true"></i> ' if l.get("icon") else ""
+        return icon + esc(l["label"])
+
     def profile_link(l: dict) -> str:
         if l.get("email"):
             # Assembled by the page's JavaScript so the address isn't in the HTML.
             user, domain = p["email"].split("@")
             return (f"{INDENT}            <a href='#' class='js-email' "
-                    f"data-u='{attr(user[::-1])}' data-d='{attr(domain[::-1])}'>{esc(l['label'])}</a>")
+                    f"data-u='{attr(user[::-1])}' data-d='{attr(domain[::-1])}'>{label(l)}</a>")
         target = " target='_blank'" if l["url"].endswith(".pdf") else ""
-        return f"{INDENT}            <a href='{attr(l['url'])}'{target}>{esc(l['label'])}</a>"
+        return f"{INDENT}            <a href='{attr(l['url'])}'{target}>{label(l)}</a>"
 
     links = "\n".join(profile_link(l) for l in p["links"] if l.get("web"))
     lines = "<br>\n".join(f"{INDENT}            {esc(x)}" for x in p["headline"])
@@ -343,7 +347,9 @@ def build_site(data: dict) -> None:
         "TALKS_ALL": talks(talk_list),
         "TALKS_COUNT": str(len(talk_list)),
         "AWARDS": awards(home(data["awards"])),
-        "ACTIVITIES": scroll_box(activities(home(data["service"])), "More service"),
+        # To make the home service list scroll again, wrap it:
+        #   scroll_box(activities(home(data["service"])), "More service")
+        "ACTIVITIES": activities(home(data["service"])),
         "ACTIVITIES_ALL": activities(data["service"]),
         "TEACHING": teaching(data["experience"]),
     }
