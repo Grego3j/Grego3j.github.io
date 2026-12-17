@@ -144,8 +144,8 @@ def updates(news: list) -> str:
     if pinned:
         out.append(f'{INDENT}<ul class="lead news-pinned">\n' + "\n".join(map(li, pinned)) + f"\n{INDENT}</ul>")
     if rest:
-        out.append(f'{INDENT}<div class="news-scroll" tabindex="0" aria-label="More updates">\n'
-                   f'{INDENT}<ul class="lead">\n' + "\n".join(map(li, rest)) + f"\n{INDENT}</ul>\n{INDENT}</div>")
+        out.append(scroll_box(f'{INDENT}<ul class="lead">\n' + "\n".join(map(li, rest)) + f"\n{INDENT}</ul>",
+                              "More updates"))
     return "\n".join(out)
 
 
@@ -296,31 +296,10 @@ def activities(items: list) -> str:
     return "\n".join(out)
 
 
-HOME_SERVICE_COUNT = 5
-
-
-def service_home(items: list) -> str:
-    """Home page service: `highlight: true` items, then the 5 most recent others."""
-    items = [i for i in items if i["web"]]
-
-    def li(i: dict) -> str:
-        title = esc(i["title"])
-        if i.get("url"):
-            title = f'<a href="{attr(i["url"])}">{title}</a>'
-        return (f'{INDENT}    <li><span class="svc-role">{esc(i["group"])}</span>'
-                f'<b>{title},</b> {esc(i["dates"])}</li>')
-
-    highlights = [i for i in items if i.get("highlight")]
-    # Newest first by year; items from the same year keep their data order.
-    recent = sorted((i for i in items if not i.get("highlight")),
-                    key=lambda i: -int(i["year"] or 0))[:HOME_SERVICE_COUNT]
-    out = []
-    if highlights:
-        out.append(f'{INDENT}<ul class="lead service-highlights">\n'
-                   + "\n".join(map(li, highlights)) + f"\n{INDENT}</ul>")
-    out.append(f'{INDENT}<ul class="lead service-recent">\n'
-               + "\n".join(map(li, recent)) + f"\n{INDENT}</ul>")
-    return "\n".join(out)
+def scroll_box(html: str, label: str) -> str:
+    """Wrap a list in the fixed-height scrolling box used on the home page."""
+    return (f'{INDENT}<div class="scroll-box" tabindex="0" aria-label="{attr(label)}">\n'
+            f"{html}\n{INDENT}</div>")
 
 
 def teaching(items: list) -> str:
@@ -364,7 +343,7 @@ def build_site(data: dict) -> None:
         "TALKS_ALL": talks(talk_list),
         "TALKS_COUNT": str(len(talk_list)),
         "AWARDS": awards(home(data["awards"])),
-        "ACTIVITIES": service_home(data["service"]),
+        "ACTIVITIES": scroll_box(activities(home(data["service"])), "More service"),
         "ACTIVITIES_ALL": activities(data["service"]),
         "TEACHING": teaching(data["experience"]),
     }

@@ -26,6 +26,7 @@
   (
     date: "2026-10",
     type: "Paper",
+    highlight: true,
     text: "Our paper [The Limits of Information-Flow Control Enforcement for Agentic Systems](https://arxiv.org/abs/2611.10395) was accepted to [AIDC 2026](https://aidcworkshop.github.io) as a Work-in-progress (WIP) paper.",
   ),
   (

@@ -122,41 +122,25 @@
         background-color: currentColor;
         vertical-align: 1px;
     }
-    .paper-tag,
-    .svc-role {
+    .paper-tag {
         margin-right: 8px;
     }
-    .svc-role {
-        display: inline-block;
-        min-width: 150px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        opacity: 0.7;
-    }
     /* Pinned updates and highlighted service sit in an accent-bordered block. */
-    .news-pinned,
-    .service-highlights {
+    .news-pinned {
         list-style: none;
         padding: 8px 12px;
         margin-bottom: 10px;
         border-left: 3px solid var(--accent);
         background-color: var(--surface);
     }
-    .news-pinned li::before,
-    .service-highlights li::before {
+    .news-pinned li::before {
         content: "\2605";
         color: var(--accent);
         margin-right: 6px;
     }
-    .service-recent {
-        list-style: none;
-        padding-left: 0;
-    }
-    /* Remaining updates scroll inside a short box. */
-    .news-scroll {
-        max-height: 11rem;
+    /* Remaining updates (and the service list) scroll inside a box. */
+    .scroll-box {
+        max-height: 18rem;
         overflow-y: auto;
         padding-right: 6px;
         margin-bottom: 1rem;
@@ -165,7 +149,11 @@
         -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
         mask-image: linear-gradient(to bottom, black 85%, transparent);
     }
-    .news-scroll ul {
+    .scroll-box > ul:first-child,
+    .scroll-box > p:first-child {
+        margin-top: 8px;
+    }
+    .scroll-box ul {
         margin: 8px 0 24px;
     }
     .paper-tag.conference {
@@ -297,16 +285,16 @@
                         <a class="nav-link" href="./#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="publications.html">Publications</a>
+                        <a class="nav-link" href="./#publications">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="talks.html">Talks</a>
+                        <a class="nav-link" href="./#talks">Talks</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="./#selected-awards">Awards</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="service.html">Service</a>
+                        <a class="nav-link" href="./#service">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -324,7 +312,6 @@
             <div class="col-md-8">
                 <div id="all-service" style="margin-top: 30px;">
                     <h3 class="title">Service</h3>
-                    <p class="lead"><a href="./">&larr; Back to home</a></p>
                     <p class="lead"><b>Session Chair</b></p>
                     <ul class="lead">
                         <li><b>Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026),</b> <a href="https://aidcworkshop.github.io">2026</a></li>

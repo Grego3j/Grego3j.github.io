@@ -122,41 +122,25 @@
         background-color: currentColor;
         vertical-align: 1px;
     }
-    .paper-tag,
-    .svc-role {
+    .paper-tag {
         margin-right: 8px;
     }
-    .svc-role {
-        display: inline-block;
-        min-width: 150px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        opacity: 0.7;
-    }
     /* Pinned updates and highlighted service sit in an accent-bordered block. */
-    .news-pinned,
-    .service-highlights {
+    .news-pinned {
         list-style: none;
         padding: 8px 12px;
         margin-bottom: 10px;
         border-left: 3px solid var(--accent);
         background-color: var(--surface);
     }
-    .news-pinned li::before,
-    .service-highlights li::before {
+    .news-pinned li::before {
         content: "\2605";
         color: var(--accent);
         margin-right: 6px;
     }
-    .service-recent {
-        list-style: none;
-        padding-left: 0;
-    }
-    /* Remaining updates scroll inside a short box. */
-    .news-scroll {
-        max-height: 11rem;
+    /* Remaining updates (and the service list) scroll inside a box. */
+    .scroll-box {
+        max-height: 18rem;
         overflow-y: auto;
         padding-right: 6px;
         margin-bottom: 1rem;
@@ -165,7 +149,11 @@
         -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
         mask-image: linear-gradient(to bottom, black 85%, transparent);
     }
-    .news-scroll ul {
+    .scroll-box > ul:first-child,
+    .scroll-box > p:first-child {
+        margin-top: 8px;
+    }
+    .scroll-box ul {
         margin: 8px 0 24px;
     }
     .paper-tag.conference {
@@ -297,16 +285,16 @@
                         <a class="nav-link" href="#updates">Updates</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="publications.html">Publications</a>
+                        <a class="nav-link" href="#publications">Publications</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="talks.html">Talks</a>
+                        <a class="nav-link" href="#talks">Talks</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#selected-awards">Awards</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="service.html">Service</a>
+                        <a class="nav-link" href="#service">Service</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ml-auto align-items-lg-center">
@@ -367,15 +355,15 @@
                 <div id="updates">
                     <h3 class="subtitle">Updates</h3>
                     <ul class="lead news-pinned">
+                        <li><span class="news-tag paper">Paper</span> <b>October 2026:</b> Our paper <a href="https://arxiv.org/abs/2611.10395">The Limits of Information-Flow Control Enforcement for Agentic Systems</a> was accepted to <a href="https://aidcworkshop.github.io">AIDC 2026</a> as a Work-in-progress (WIP) paper.</li>
                         <li><span class="news-tag award">Award</span> <b>April 2026:</b> I was awarded the NSF Graduate Research Fellowship (GRFP) for 2026.</li>
                     </ul>
-                    <div class="news-scroll" tabindex="0" aria-label="More updates">
+                    <div class="scroll-box" tabindex="0" aria-label="More updates">
                     <ul class="lead">
                         <li><span class="news-tag service">Service</span> <b>December 2026:</b> I served as a session chair at <a href="https://aidcworkshop.github.io">AIDC 2026</a>, co-located with ACSAC.</li>
                         <li><span class="news-tag talk">Talk</span> <b>December 2026:</b> I presented our paper The Limits of Information-Flow Control Enforcement for Agentic Systems at <a href="https://aidcworkshop.github.io">AIDC 2026</a>, co-located with ACSAC in Los Angeles (<a href="talks/2026-aidc-slides.pdf">slides</a>).</li>
                         <li><span class="news-tag talk">Talk</span> <b>November 2026:</b> I presented a <a href="talks/2026-prism-poster.pdf">poster</a> and <a href="talks/2026-prism-lightning-talk.pdf">lightning talk</a> on information-flow control in multi-agent AI systems at the PRISM Annual Review at UC San Diego.</li>
                         <li><span class="news-tag talk">Talk</span> <b>October 2026:</b> I presented a poster on information-flow control in agentic AI systems at the UW-Madison SACM / WACM Computer Science Research Symposium.</li>
-                        <li><span class="news-tag paper">Paper</span> <b>October 2026:</b> Our paper <a href="https://arxiv.org/abs/2611.10395">The Limits of Information-Flow Control Enforcement for Agentic Systems</a> was accepted to <a href="https://aidcworkshop.github.io">AIDC 2026</a> as a Work-in-progress (WIP) paper.</li>
                         <li><span class="news-tag service">Service</span> <b>September 2026:</b> I joined the <a href="https://www.petsymposium.org/cfp27.php">PETS 2027</a> Artifact Review Committee.</li>
                         <li><span class="news-tag paper">Paper</span> <b>April 2026:</b> Our paper <a href="https://icml.cc/virtual/2026/poster/65238">Activation-Free Backbones for Image Recognition: Polynomial Alternatives within MetaFormer-Style Vision Models</a> was accepted to ICML 2026 as a poster presentation.</li>
                     </ul>
@@ -556,16 +544,34 @@
                 <hr>
                 <div id="service">
                     <h3 class="subtitle">Service</h3>
-                    <ul class="lead service-highlights">
-                        <li><span class="svc-role">Session Chair</span><b><a href="https://aidcworkshop.github.io">Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026)</a>,</b> 2026</li>
+                    <div class="scroll-box" tabindex="0" aria-label="More service">
+                    <p class="lead"><b>Session Chair</b></p>
+                    <ul class="lead">
+                        <li><b>Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026),</b> <a href="https://aidcworkshop.github.io">2026</a></li>
                     </ul>
-                    <ul class="lead service-recent">
-                        <li><span class="svc-role">Outreach and Mentoring</span><b>University of Wisconsin-Madison NSF GRFP Q&amp;A Panelist,</b> 2027</li>
-                        <li><span class="svc-role">Artifact Review Committee</span><b><a href="https://www.petsymposium.org/cfp27.php">27th Privacy Enhancing Technologies Symposium (PETS 2027)</a>,</b> 2027</li>
-                        <li><span class="svc-role">Workshop Reviewer</span><b><a href="https://hallucination-reliable-agentic-ai.github.io/#about">ICLR 2026 Workshop on Agentic AI in the Wild: From Hallucinations to Reliable Autonomy</a>,</b> 2026</li>
-                        <li><span class="svc-role">Workshop Reviewer</span><b><a href="https://flmsec.github.io">NeurIPS 2026 Workshop on Foundations of Language Model Security</a>,</b> 2026</li>
-                        <li><span class="svc-role">Workshop Reviewer</span><b><a href="https://agentwild-workshop.github.io/neurips2026/">NeurIPS 2026 Third Workshop on Agents in the Wild: Safety, Security, and Beyond</a>,</b> 2026</li>
+                    <p class="lead"><b>Outreach and Mentoring</b></p>
+                    <ul class="lead">
+                        <li><b>University of Wisconsin-Madison NSF GRFP Q&amp;A Panelist,</b> 2027</li>
+                        <ul class="lead">
+                            <li><a href="GRFP_Personal_Final.pdf">Personal, Relevant Background, and Future Goals Statement</a></li>
+                            <li><a href="GRFP_ResearchProposal_Final.pdf">Graduate Research Plan</a></li>
+                        </ul>
                     </ul>
+                    <p class="lead"><b>Workshop Reviewer</b></p>
+                    <ul class="lead">
+                        <li><b>ICLR 2026 Workshop on Agentic AI in the Wild: From Hallucinations to Reliable Autonomy,</b> <a href="https://hallucination-reliable-agentic-ai.github.io/#about">2026</a></li>
+                        <li><b>NeurIPS 2026 Workshop on Foundations of Language Model Security,</b> <a href="https://flmsec.github.io">2026</a></li>
+                        <li><b>NeurIPS 2026 Third Workshop on Agents in the Wild: Safety, Security, and Beyond,</b> <a href="https://agentwild-workshop.github.io/neurips2026/">2026</a></li>
+                    </ul>
+                    <p class="lead"><b>Artifact Review Committee</b></p>
+                    <ul class="lead">
+                        <li><b>27th Privacy Enhancing Technologies Symposium (PETS 2027),</b> <a href="https://www.petsymposium.org/cfp27.php">2027</a></li>
+                    </ul>
+                    <p class="lead"><b>External Reviewer</b></p>
+                    <ul class="lead">
+                        <li><b>Oakland University Research Committee Faculty Fellowship,</b> 2025</li>
+                    </ul>
+                    </div>
                     <p class="lead see-all"><a href="service.html">All service and teaching &rarr;</a></p>
                 </div>
 
