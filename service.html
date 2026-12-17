@@ -99,14 +99,74 @@
     .navbar {
         border-bottom: 2px solid var(--navbar-border);
     }
-    .paper-tag {
+    /* Labels are not clickable, so they are plain coloured text with a
+       square marker. Only links and buttons are drawn as pills. */
+    .paper-tag,
+    .news-tag {
         display: inline-block;
-        margin: 3px 4px 3px 0;
-        padding: 2px 10px;
-        font-size: 0.85rem;
-        border: 1px solid currentColor;
-        border-radius: 20px;
-        vertical-align: middle;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        vertical-align: 1px;
+    }
+    .paper-tag::before,
+    .news-tag::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 5px;
+        border-radius: 2px;
+        background-color: currentColor;
+        vertical-align: 1px;
+    }
+    .paper-tag,
+    .svc-role {
+        margin-right: 8px;
+    }
+    .svc-role {
+        display: inline-block;
+        min-width: 150px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+    /* Pinned updates and highlighted service sit in an accent-bordered block. */
+    .news-pinned,
+    .service-highlights {
+        list-style: none;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        border-left: 3px solid var(--accent);
+        background-color: var(--surface);
+    }
+    .news-pinned li::before,
+    .service-highlights li::before {
+        content: "\2605";
+        color: var(--accent);
+        margin-right: 6px;
+    }
+    .service-recent {
+        list-style: none;
+        padding-left: 0;
+    }
+    /* Remaining updates scroll inside a short box. */
+    .news-scroll {
+        max-height: 11rem;
+        overflow-y: auto;
+        padding-right: 6px;
+        margin-bottom: 1rem;
+        border-top: 1px solid rgba(127, 127, 127, 0.25);
+        border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
+        mask-image: linear-gradient(to bottom, black 85%, transparent);
+    }
+    .news-scroll ul {
+        margin: 8px 0 24px;
     }
     .paper-tag.conference {
         color: var(--tag-conference);
@@ -178,15 +238,8 @@
         font-size: 0.8rem;
     }
     .news-tag {
-        display: inline-block;
-        min-width: 62px;
-        padding: 0 8px;
+        min-width: 74px;
         margin-right: 4px;
-        font-size: 0.75rem;
-        text-align: center;
-        border: 1px solid currentColor;
-        border-radius: 20px;
-        vertical-align: 1px;
     }
     .news-tag.paper { color: var(--tag-conference); }
     .news-tag.talk { color: var(--tag-workshop); }

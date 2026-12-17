@@ -1,10 +1,13 @@
 // Professional service, grouped by `group` (groups appear in first-seen order).
 // `url` links the item; `links` are extra (label, url) pairs shown as
 // sub-items on the website.
+// Home page: items with `highlight: true` are shown as highlights, followed by
+// the 5 most recent other items. service.html lists everything.
 
 #let service = (
   (
     group: "Session Chair",
+    highlight: true,
     title: "Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026)",
     when: "2026",
     url: "https://aidcworkshop.github.io",

@@ -1,5 +1,6 @@
 // Website "Updates" list, newest first. `date` is "YYYY-MM".
 // `type` labels the item on the site: "Paper", "Talk", "Service", or "Award".
+// highlight: true pins it above the scrolling list on the home page.
 
 #let news = (
   (
@@ -40,6 +41,7 @@
   (
     date: "2026-04",
     type: "Award",
+    highlight: true,
     text: "I was awarded the NSF Graduate Research Fellowship (GRFP) for 2026.",
   ),
 )

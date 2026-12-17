@@ -134,9 +134,19 @@ def updates(news: list) -> str:
     def tag(n: dict) -> str:
         t = n.get("type")
         return f'<span class="news-tag {t.lower()}">{esc(t)}</span> ' if t else ""
-    items = "\n".join(f"{INDENT}    <li>{tag(n)}<b>{esc(n['date-long'])}:</b> {rich(n['text'])}</li>"
-                      for n in news)
-    return f'{INDENT}<ul class="lead">\n{items}\n{INDENT}</ul>'
+    def li(n: dict) -> str:
+        return f"{INDENT}    <li>{tag(n)}<b>{esc(n['date-long'])}:</b> {rich(n['text'])}</li>"
+    # `highlight: true` items stay pinned at the top; the rest scroll in a
+    # fixed-height box so the list never takes over the page.
+    pinned = [n for n in news if n.get("highlight")]
+    rest = [n for n in news if not n.get("highlight")]
+    out = []
+    if pinned:
+        out.append(f'{INDENT}<ul class="lead news-pinned">\n' + "\n".join(map(li, pinned)) + f"\n{INDENT}</ul>")
+    if rest:
+        out.append(f'{INDENT}<div class="news-scroll" tabindex="0" aria-label="More updates">\n'
+                   f'{INDENT}<ul class="lead">\n' + "\n".join(map(li, rest)) + f"\n{INDENT}</ul>\n{INDENT}</div>")
+    return "\n".join(out)
 
 
 TAGS = {"conference": "Conference", "workshop": "Workshop",
@@ -211,9 +221,8 @@ def paper(p: dict) -> str:
     return f"""{INDENT}    <li{cls}>
 {INDENT}        <b>{esc(p['title'])}</b><br>
 {INDENT}        {authors}<br>
-{INDENT}        <i>{esc(venue)}, {esc(p['year'])}</i><br>
+{INDENT}        <span class="paper-tag {p['type']}">{TAGS[p['type']]}</span><i>{esc(venue)}, {esc(p['year'])}</i><br>
 {INDENT}        <div class="links" style="margin-top: 4px;">{link_html}
-{i}<span class="paper-tag {p['type']}">{TAGS[p['type']]}</span>
 {INDENT}        </div>{panels}
 {INDENT}    </li>"""
 
@@ -287,6 +296,33 @@ def activities(items: list) -> str:
     return "\n".join(out)
 
 
+HOME_SERVICE_COUNT = 5
+
+
+def service_home(items: list) -> str:
+    """Home page service: `highlight: true` items, then the 5 most recent others."""
+    items = [i for i in items if i["web"]]
+
+    def li(i: dict) -> str:
+        title = esc(i["title"])
+        if i.get("url"):
+            title = f'<a href="{attr(i["url"])}">{title}</a>'
+        return (f'{INDENT}    <li><span class="svc-role">{esc(i["group"])}</span>'
+                f'<b>{title},</b> {esc(i["dates"])}</li>')
+
+    highlights = [i for i in items if i.get("highlight")]
+    # Newest first by year; items from the same year keep their data order.
+    recent = sorted((i for i in items if not i.get("highlight")),
+                    key=lambda i: -int(i["year"] or 0))[:HOME_SERVICE_COUNT]
+    out = []
+    if highlights:
+        out.append(f'{INDENT}<ul class="lead service-highlights">\n'
+                   + "\n".join(map(li, highlights)) + f"\n{INDENT}</ul>")
+    out.append(f'{INDENT}<ul class="lead service-recent">\n'
+               + "\n".join(map(li, recent)) + f"\n{INDENT}</ul>")
+    return "\n".join(out)
+
+
 def teaching(items: list) -> str:
     lis = []
     for t in (t for t in items if t.get("kind") == "teaching" and t["cv"]):
@@ -328,7 +364,7 @@ def build_site(data: dict) -> None:
         "TALKS_ALL": talks(talk_list),
         "TALKS_COUNT": str(len(talk_list)),
         "AWARDS": awards(home(data["awards"])),
-        "ACTIVITIES": activities(home(data["service"])),
+        "ACTIVITIES": service_home(data["service"]),
         "ACTIVITIES_ALL": activities(data["service"]),
         "TEACHING": teaching(data["experience"]),
     }

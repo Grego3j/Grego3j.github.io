@@ -99,14 +99,74 @@
     .navbar {
         border-bottom: 2px solid var(--navbar-border);
     }
-    .paper-tag {
+    /* Labels are not clickable, so they are plain coloured text with a
+       square marker. Only links and buttons are drawn as pills. */
+    .paper-tag,
+    .news-tag {
         display: inline-block;
-        margin: 3px 4px 3px 0;
-        padding: 2px 10px;
-        font-size: 0.85rem;
-        border: 1px solid currentColor;
-        border-radius: 20px;
-        vertical-align: middle;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        vertical-align: 1px;
+    }
+    .paper-tag::before,
+    .news-tag::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 5px;
+        border-radius: 2px;
+        background-color: currentColor;
+        vertical-align: 1px;
+    }
+    .paper-tag,
+    .svc-role {
+        margin-right: 8px;
+    }
+    .svc-role {
+        display: inline-block;
+        min-width: 150px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+    /* Pinned updates and highlighted service sit in an accent-bordered block. */
+    .news-pinned,
+    .service-highlights {
+        list-style: none;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        border-left: 3px solid var(--accent);
+        background-color: var(--surface);
+    }
+    .news-pinned li::before,
+    .service-highlights li::before {
+        content: "\2605";
+        color: var(--accent);
+        margin-right: 6px;
+    }
+    .service-recent {
+        list-style: none;
+        padding-left: 0;
+    }
+    /* Remaining updates scroll inside a short box. */
+    .news-scroll {
+        max-height: 11rem;
+        overflow-y: auto;
+        padding-right: 6px;
+        margin-bottom: 1rem;
+        border-top: 1px solid rgba(127, 127, 127, 0.25);
+        border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
+        mask-image: linear-gradient(to bottom, black 85%, transparent);
+    }
+    .news-scroll ul {
+        margin: 8px 0 24px;
     }
     .paper-tag.conference {
         color: var(--tag-conference);
@@ -178,15 +238,8 @@
         font-size: 0.8rem;
     }
     .news-tag {
-        display: inline-block;
-        min-width: 62px;
-        padding: 0 8px;
+        min-width: 74px;
         margin-right: 4px;
-        font-size: 0.75rem;
-        text-align: center;
-        border: 1px solid currentColor;
-        border-radius: 20px;
-        vertical-align: 1px;
     }
     .news-tag.paper { color: var(--tag-conference); }
     .news-tag.talk { color: var(--tag-workshop); }
@@ -278,13 +331,12 @@
                         <li class="featured">
                             <b>Activation-Free Backbones for Image Recognition: Polynomial Alternatives within MetaFormer-Style Vision Models</b><br>
                             Jeffrey Wang, <b>Jonathan Gregory</b>, Grigorios Chrysos<br>
-                            <i>International Conference on Machine Learning (ICML), 2026</i><br>
+                            <span class="paper-tag conference">Conference</span><i>International Conference on Machine Learning (ICML), 2026</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://icml.cc/virtual/2026/poster/65238">Paper</a>
                                 <a href="https://github.com/jjwang8/PolyNeXt">Code</a>
                                 <a href="https://jjwang8.github.io/PolyNeXt/">Project</a>
                                 <button type="button" class="toggle" data-target="bib-wang2026activation">Cite</button>
-                                <span class="paper-tag conference">Conference</span>
                             </div>
                             <div class="panel" id="bib-wang2026activation" hidden><pre>@inproceedings{wang2026activation,
   title = {{Activation-Free Backbones for Image Recognition: Polynomial Alternatives within MetaFormer-Style Vision Models}},
@@ -297,14 +349,13 @@
                         <li class="featured">
                             <b>The Limits of Information-Flow Control Enforcement for Agentic Systems</b><br>
                             <b>Jonathan Gregory</b>, Kyle Domico, Kunyang Li, Jean-Charles Noirot Ferrand, Patrick McDaniel<br>
-                            <i>Proceedings of the Inaugural Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026), 2026</i><br>
+                            <span class="paper-tag workshop">Workshop</span><i>Proceedings of the Inaugural Workshop on Agentic AI in Offensive and Defensive Cyber Operations (AIDC 2026), 2026</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://arxiv.org/abs/2611.10395">arXiv</a>
                                 <a href="https://github.com/Grego3j/The-Limits-of-Information-Flow-Control-Enforcement-in-Agentic-Systems">Code</a>
                                 <a href="talks/2026-aidc-slides.pdf" target="_blank">Slides</a>
                                 <button type="button" class="toggle" data-target="abs-gregory2026limits">Abstract</button>
                                 <button type="button" class="toggle" data-target="bib-gregory2026limits">Cite</button>
-                                <span class="paper-tag workshop">Workshop</span>
                             </div>
                             <div class="panel" id="abs-gregory2026limits" hidden><p>Information-flow control (IFC) is a promising approach to enforce policy in agentic AI systems. However, IFC suffers from label creep, a phenomenon where monotonically increasing security labels propagate through a system and progressively limit its utility. Label creep in agentic AI systems can be mitigated using two major strategies: (1) improved system design and (2) label declassification. In this paper, we characterize how far system design alone can mitigate label creep in agentic systems. Specifically, we measure how system topology, scale, and agent composition affect utility loss and security enforcement cost proxies for conservative IFC enforcement in a stateful agentic system simulator. We develop a pipeline to systematically vary these features and measure their impacts on label propagation. Our results demonstrate strong associations between structural graph features and our IFC utility loss metric (up to a Spearman correlation |ρ| of 0.96) and show that system size and tool allocation substantially affect how labels propagate. These findings identify design choices to reduce IFC utility loss, but they also demonstrate that system design alone cannot fully prevent utility loss due to monotonic label propagation. This motivates the development of label declassification mechanisms that aid these design choices and diminish IFC utility cost.</p></div>
                             <div class="panel" id="bib-gregory2026limits" hidden><pre>@inproceedings{gregory2026limits,
@@ -321,11 +372,10 @@
                         <li>
                             <b>Autonomous Cyberattack with Security-Augmented Generative Artificial Intelligence</b><br>
                             <b>Jonathan Gregory</b>, Qi Liao<br>
-                            <i>IEEE International Conference on Cyber Security and Resilience (CSR), 2024</i><br>
+                            <span class="paper-tag conference">Conference</span><i>IEEE International Conference on Cyber Security and Resilience (CSR), 2024</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1109/csr61664.2024.10679470">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-gregory2024autonomous">Cite</button>
-                                <span class="paper-tag conference">Conference</span>
                             </div>
                             <div class="panel" id="bib-gregory2024autonomous" hidden><pre>@inproceedings{gregory2024autonomous,
   title = {{Autonomous Cyberattack with Security-Augmented Generative Artificial Intelligence}},
@@ -339,11 +389,10 @@
                         <li>
                             <b>Adversarial Spam Generation Using Adaptive Gradient-Based Word Embedding Perturbations</b><br>
                             <b>Jonathan Gregory</b>, Qi Liao<br>
-                            <i>IEEE International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings), 2023</i><br>
+                            <span class="paper-tag conference">Conference</span><i>IEEE International Conference on Artificial Intelligence, Blockchain, and Internet of Things (AIBThings), 2023</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1109/aibthings58340.2023.10292495">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-gregory2023adversarial">Cite</button>
-                                <span class="paper-tag conference">Conference</span>
                             </div>
                             <div class="panel" id="bib-gregory2023adversarial" hidden><pre>@inproceedings{gregory2023adversarial,
   title = {{Adversarial Spam Generation Using Adaptive Gradient-Based Word Embedding Perturbations}},
@@ -357,11 +406,10 @@
                         <li>
                             <b>Evaluating the Effectiveness of an Object Detection Pipeline to Support Surveillance of Unintended Passage</b><br>
                             S. M. Jagadeesan, J. Leh, <b>Jonathan Gregory</b>, J. Eickholt, D. P. Zielinski<br>
-                            <i>IEEE 3rd International Conference on Computing and Machine Intelligence (ICMI), 2024</i><br>
+                            <span class="paper-tag conference">Conference</span><i>IEEE 3rd International Conference on Computing and Machine Intelligence (ICMI), 2024</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1109/icmi60790.2024.10585634">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-jagadeesan2024evaluating">Cite</button>
-                                <span class="paper-tag conference">Conference</span>
                             </div>
                             <div class="panel" id="bib-jagadeesan2024evaluating" hidden><pre>@inproceedings{jagadeesan2024evaluating,
   title = {{Evaluating the Effectiveness of an Object Detection Pipeline to Support Surveillance of Unintended Passage}},
@@ -378,11 +426,10 @@
                         <li>
                             <b>IoT VisPerNet: Adversarial Perturbation Visualization for IoT Networks</b><br>
                             <b>Jonathan Gregory</b>, J. Auerbach, Qi Liao<br>
-                            <i>International Journal of Information Security, 25(1), 2025</i><br>
+                            <span class="paper-tag journal">Journal</span><i>International Journal of Information Security, 25(1), 2025</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1007/s10207-025-01171-4">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-gregory2025iot">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-gregory2025iot" hidden><pre>@article{gregory2025iot,
   title = {{IoT VisPerNet: Adversarial Perturbation Visualization for IoT Networks}},
@@ -397,11 +444,10 @@
                         <li>
                             <b>A Real-Time Fish Detection System for Partially Dewatered Fish to Support Selective Fish Passage</b><br>
                             <b>Jonathan Gregory</b>, S. M. Miehls, J. L. Eickholt, D. P. Zielinski<br>
-                            <i>Sensors, 25(4), 2025</i><br>
+                            <span class="paper-tag journal">Journal</span><i>Sensors, 25(4), 2025</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.3390/s25041022">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-gregory2025real">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-gregory2025real" hidden><pre>@article{gregory2025real,
   title = {{A Real-Time Fish Detection System for Partially Dewatered Fish to Support Selective Fish Passage}},
@@ -417,11 +463,10 @@
                         <li>
                             <b>Advancing Fisheries Research and Management with Computer Vision: A Survey of Recent Developments and Pending Challenges</b><br>
                             J. Eickholt, <b>Jonathan Gregory</b>, K. Vemuri<br>
-                            <i>Fishes, 10(2), 2025</i><br>
+                            <span class="paper-tag journal">Journal</span><i>Fishes, 10(2), 2025</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.3390/fishes10020074">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-eickholt2025advancing">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-eickholt2025advancing" hidden><pre>@article{eickholt2025advancing,
   title = {{Advancing Fisheries Research and Management with Computer Vision: A Survey of Recent Developments and Pending Challenges}},
@@ -437,11 +482,10 @@
                         <li>
                             <b>Labeled Images of Emerged Salmonids in a Riverine Environment</b><br>
                             S. M. Jagadeesan, <b>Jonathan Gregory</b>, J. Leh, J. Eickholt, D. P. Zielinski<br>
-                            <i>BMC Research Notes, 17(1), 2024</i><br>
+                            <span class="paper-tag journal">Journal</span><i>BMC Research Notes, 17(1), 2024</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1186/s13104-024-07012-2">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-jagadeesan2024labeled">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-jagadeesan2024labeled" hidden><pre>@article{jagadeesan2024labeled,
   title = {{Labeled Images of Emerged Salmonids in a Riverine Environment}},
@@ -456,11 +500,10 @@
                         <li>
                             <b>Bergman Kernels of Monomial Polyhedra</b><br>
                             Debraj Chakrabarti, I. Cinzori, I. Gaidhane, <b>Jonathan Gregory</b>, M. Wright<br>
-                            <i>Journal of Mathematical Analysis and Applications, 531(1), 2024</i><br>
+                            <span class="paper-tag journal">Journal</span><i>Journal of Mathematical Analysis and Applications, 531(1), 2024</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.1016/j.jmaa.2023.127723">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-chakrabarti2024bergman">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-chakrabarti2024bergman" hidden><pre>@article{chakrabarti2024bergman,
   title = {{Bergman Kernels of Monomial Polyhedra}},
@@ -476,11 +519,10 @@
                         <li>
                             <b>Semi-Automated Inquiry of Fish Launch Angle and Speed for Hazard Analysis</b><br>
                             P. Nallamothu, <b>Jonathan Gregory</b>, J. Leh, D. P. Zielinski, J. L. Eickholt<br>
-                            <i>Fishes, 8(10), 2023</i><br>
+                            <span class="paper-tag journal">Journal</span><i>Fishes, 8(10), 2023</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://doi.org/10.3390/fishes8100476">DOI</a>
                                 <button type="button" class="toggle" data-target="bib-nallamothu2023semi">Cite</button>
-                                <span class="paper-tag journal">Journal</span>
                             </div>
                             <div class="panel" id="bib-nallamothu2023semi" hidden><pre>@article{nallamothu2023semi,
   title = {{Semi-Automated Inquiry of Fish Launch Angle and Speed for Hazard Analysis}},
@@ -499,12 +541,11 @@
                         <li class="featured">
                             <b>MESA: Prioritizing Security-Critical Communication Channels in Multi-Agent Systems</b><br>
                             Kunyang Li, Kyle Domico, <b>Jonathan Gregory</b>, Patrick McDaniel<br>
-                            <i>In submission, 2026</i><br>
+                            <span class="paper-tag preprint">Preprint</span><i>In submission, 2026</i><br>
                             <div class="links" style="margin-top: 4px;">
                                 <a href="https://arxiv.org/abs/2606.30602">arXiv</a>
                                 <button type="button" class="toggle" data-target="abs-li2026mesa">Abstract</button>
                                 <button type="button" class="toggle" data-target="bib-li2026mesa">Cite</button>
-                                <span class="paper-tag preprint">Preprint</span>
                             </div>
                             <div class="panel" id="abs-li2026mesa" hidden><p>Today, multi-agent systems (MAS) are becoming increasingly capable by exchanging, critiquing, and aggregating intermediate information. However, this internal communication is both a source of capability and an emerging attack surface. Harmful content can be transformed and propagated through messages among legitimate agents. Applying costly defenses everywhere incurs latency and performance degradation. A question therefore arises: which inter-agent information flows should defenders prioritize? In this paper, we introduce MESA, a novel allocation layer that ranks internal communication channels by security criticality. MESA requires no attack traces; it combines lightweight graph-theoretic features from the communication topology with workflow-aware features capturing runtime behavior from execution probes. Our study spans eight topologies, three application domains, five standard open-weight models, and diverse attack configurations. In customer service, monitoring the top 10% of MESA-ranked channels covers more than twice as many successful attacks as random allocation. Further, integrated with a runtime detector, MESA prevents approximately 18.2 percentage points more attacks while maintaining 93.3% accuracy. Results hold under adaptive attackers and transfer to LangGraph, a real-world orchestration framework. Together, these results show that security-critical information flows are often concentrated in MAS and can be identified without attack traces, enabling effective edge-level defense allocation.</p></div>
                             <div class="panel" id="bib-li2026mesa" hidden><pre>@misc{li2026mesa,
